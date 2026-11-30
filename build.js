@@ -1,0 +1,377 @@
+#!/usr/bin/env node
+/* Builds the static site from assets/data.js into ./dist
+   node build.js            → dist/     (clean URLs: /works/koukitsa/)
+   node build.js --preview  → preview/  (explicit index.html links, for previews that don't resolve folders)
+*/
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const ROOT = __dirname;
+const PREVIEW = process.argv.includes("--preview");
+const OUT = path.join(ROOT, PREVIEW ? "preview" : "dist");
+
+const ctx = { window: {} }; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/data.js"), "utf8"), ctx);
+const { SITE, FORMATS, WORKS, EVENTS, INTERVIEWS, ABOUT } = ctx.window;
+const BASE = (SITE.url || "").replace(/\/$/, "");
+const TODAY = new Date().toISOString().slice(0, 10);
+const fmtLabel = Object.fromEntries(FORMATS.map(f => [f.key, f.label]));
+const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
+const SELECTED = ["film", "sound", "exhibition", "programme", "production"];
+const PERSON_ID = `${BASE}/#person`;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const formats = w => w.formats.map(k => fmtLabel[k]).join(", ");
+const places = w => (w.places || []).join(", ");
+const isReading = w => w.formats.every(f => f === "text" || f === "translation");
+const firstYear = w => (String(w.year).match(/\d{4}/) || [])[0];
+const clip = (s, n = 158) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…"; };
+const sorted = [...WORKS].sort((a, b) => b.sort - a.sort);
+
+// URL helpers: `rel` is the path back to the site root from the current page
+const pageHref = (rel, p) => p === "" ? (PREVIEW ? `${rel}index.html` : (rel || "./")) : (PREVIEW ? `${rel}${p}/index.html` : `${rel}${p}/`);
+const workPath = id => `works/${id}`;
+const abs = p => `${BASE}/${p ? p + "/" : ""}`;
+const asset = (rel, p) => `${rel}${p}`;
+
+const G = {
+  film: '<rect x="1.5" y="2.5" width="9" height="7"/><path d="M5 4.3 8 6 5 7.7z" class="fill"/>',
+  sound: '<path d="M2.5 4.5v3M5 2v8M7.5 3.5v5M10 5v2"/>',
+  exhibition: '<rect x="1.5" y="1.5" width="9" height="9"/><rect x="4.25" y="4.25" width="3.5" height="3.5" class="fill"/>',
+  programme: '<path d="M4.5 3h6M4.5 6h6M4.5 9h6"/><circle cx="2.2" cy="3" r=".9" class="fill"/><circle cx="2.2" cy="6" r=".9" class="fill"/><circle cx="2.2" cy="9" r=".9" class="fill"/>',
+  production: '<circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="6" r="1.4" class="fill"/>',
+  research: '<rect x="1.5" y="1.5" width="4" height="4"/><rect x="6.5" y="1.5" width="4" height="4"/><rect x="1.5" y="6.5" width="4" height="4"/><rect x="6.5" y="6.5" width="4" height="4" class="fill"/>',
+  text: '<path d="M2.5 1.5h7v9h-7z"/><path d="M4 4.5h4M4 6.5h4M4 8.5h2.5"/>',
+  translation: '<rect x="1.5" y="1.5" width="6" height="6"/><rect x="4.5" y="4.5" width="6" height="6" class="fill"/>',
+};
+const mark = k => `<svg class="mk" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">${G[k] || ""}</svg>`;
+const marks = w => w.formats.map(mark).join("");
+
+/* ---------- email, kept out of the HTML as plain text ----------
+   The address is stored reversed and base64-encoded and put back together in the browser.
+   Without JavaScript, readers see "name [at] domain [dot] tld". */
+const emailLink = cls => {
+  const [u, d] = SITE.email.split("@");
+  const enc = x => Buffer.from([...x].reverse().join("")).toString("base64");
+  return `<a class="em${cls ? " " + cls : ""}" href="#" data-u="${enc(u)}" data-d="${enc(d)}">${esc(u)} [at] ${esc(d.replace(/\./g, " [dot] "))}</a>`;
+};
+
+/* ---------- structured data (schema.org) ---------- */
+const person = { "@type": "Person", "@id": PERSON_ID, name: SITE.name, url: `${BASE}/` };
+function workLD(w) {
+  const url = abs(workPath(w.id));
+  const k = w.formats[0];
+  const base = { "@id": url + "#work", url, name: w.title, description: w.summary || clip((w.text || [])[0]), inLanguage: "en" };
+  if (firstYear(w)) base.dateCreated = firstYear(w);
+  if (w.image) base.image = `${BASE}/${w.image}`;
+  if ((w.places || []).length) base.locationCreated = w.places.map(p => ({ "@type": "Place", name: p }));
+  const role = { "@type": "Role", roleName: w.role, contributor: { "@id": PERSON_ID } };
+  if (w.links) base.sameAs = w.links.map(l => l.url).filter(u => !/vimeo\.com\/archipelagonetwork/.test(u));
+  if (k === "film" && w.episodes) return { ...base, "@type": "CreativeWorkSeries", director: { "@id": PERSON_ID }, hasPart: w.episodes.map(e => ({ "@type": "Movie", name: `${w.title}: ${e.title}`, duration: "PT" + e.dur.replace(":", "M") + "S", director: { "@id": PERSON_ID } })) };
+  if (k === "film") return { ...base, "@type": "Movie", director: { "@id": PERSON_ID } };
+  if (k === "production") return { ...base, "@type": "Movie", contributor: role, ...(w.role === "Producer" ? { producer: { "@id": PERSON_ID } } : {}) };
+  if (k === "sound") return { ...base, "@type": /radio|KSPC|USP/i.test(w.platform + w.title) ? "RadioSeries" : "CreativeWork", genre: "Sound", creator: { "@id": PERSON_ID }, contributor: role };
+  if (k === "exhibition") return { ...base, "@type": "ExhibitionEvent", organizer: { "@id": PERSON_ID }, contributor: role, ...(w.venues ? { location: { "@type": "Place", name: w.venues[0].split(" — ")[0] } } : {}) };
+  if (k === "programme") return { ...base, "@type": w.id === "siff" ? "Festival" : "EventSeries", organizer: { "@id": PERSON_ID }, contributor: role };
+  if (k === "research") return { ...base, "@type": "ResearchProject", member: { "@id": PERSON_ID }, contributor: role };
+  if (k === "translation") { const [author, ...t] = w.title.split(", "); return { ...base, "@type": "Book", name: t.join(", ") || w.title, author: { "@type": "Person", name: author }, translator: { "@id": PERSON_ID }, publisher: w.platform ? { "@type": "Organization", name: w.platform } : undefined }; }
+  return { ...base, "@type": "CreativeWork", [/editor/i.test(w.role) ? "editor" : "author"]: { "@id": PERSON_ID }, publisher: w.platform ? { "@type": "Organization", name: w.platform } : undefined };
+}
+function personLD() {
+  return {
+    ...person,
+    description: ABOUT.bio.join(" "),
+    jobTitle: ["Filmmaker", "Curator", "Translator"],
+    knowsLanguage: ["en", "el", "it", "pt", "fr", "es"],
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "University of California, Santa Cruz" },
+      { "@type": "Organization", name: "Academy of Athens" },
+      { "@type": "CollegeOrUniversity", name: "Pomona College" },
+    ],
+    affiliation: [
+      { "@type": "Organization", name: "Archipelago Network", url: "https://archipelagonetwork.org/", founder: { "@id": PERSON_ID } },
+      { "@type": "Organization", name: "Syros International Film Festival", url: "https://syrosfilmfestival.org/", founder: { "@id": PERSON_ID } },
+    ],
+    award: ABOUT.cv.find(b => /Awards/.test(b.head))?.items.map(([y, t]) => `${t} (${y})`),
+    sameAs: SITE.sameAs || [],
+  };
+}
+const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+
+/* ---------- layout ---------- */
+function layout({ rel, path: p, title, description, image, section, body, jsonld, extraHead = "", hasPlayer = false }) {
+  const url = abs(p);
+  const og = image ? `${BASE}/${image}` : `${BASE}/og/site.jpg`;
+  const nav = [["", "Index", "index"], ["places", "Places", "places"], ["events", "Events", "events"], ["about", "About", "about"]]
+    .map(([to, label, key]) => `<a href="${pageHref(rel, to)}"${section === key ? ' aria-current="page"' : ""}>${label}</a>`).join("");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(url)}">
+<meta name="author" content="${esc(SITE.name)}">
+<meta property="og:type" content="${p.startsWith("works/") ? "article" : "website"}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(og)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${asset(rel, "favicon.svg")}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${asset(rel, "apple-touch-icon.png")}">
+<meta name="theme-color" content="#f1f2ef">
+<link rel="preload" href="${asset(rel, "fonts/hanken-grotesk-latin-500-normal.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset(rel, "fonts/ibm-plex-mono-latin-400-normal.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${asset(rel, "fonts/fonts.css")}">
+<link rel="stylesheet" href="${asset(rel, "assets/style.css")}">
+<link rel="sitemap" type="application/xml" href="${BASE}/sitemap.xml">
+${extraHead}${jsonld ? ld(jsonld) : ""}
+</head>
+<body data-root="${rel}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="name" href="${pageHref(rel, "")}">${esc(SITE.name)}</a>
+  <nav aria-label="Sections">${nav}</nav>
+</header>
+<main id="main" tabindex="-1">
+${body}
+</main>
+<figure class="peek" aria-hidden="true"><div class="peek-inner"></div></figure>
+${hasPlayer ? `<div class="player" hidden role="region" aria-label="Audio player">
+  <button type="button" class="pp" aria-label="Play">▶</button>
+  <span class="pt"></span>
+  <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <span class="ptime mono">00:00 / --:--</span>
+  <button type="button" class="px" aria-label="Close player">×</button>
+</div>` : ""}
+<footer class="foot">
+  <span>${esc(SITE.name)}</span>
+  <span class="mono">Athens · Syros · Elsewhere</span>
+  ${emailLink("mono")}
+</footer>
+<script src="${asset(rel, "assets/app.js")}" defer></script>
+</body>
+</html>
+`;
+}
+
+/* ---------- pages ---------- */
+function rowHTML(w, rel) {
+  const eps = w.episodes || [];
+  const sub = isReading(w) && w.platform ? `<span class="sub">${esc(w.platform)}</span>` : "";
+  const tog = eps.length ? `<button type="button" class="toggle" data-toggle="${w.id}" aria-expanded="false" aria-label="Show ${eps.length} films">+${eps.length}</button>` : "";
+  const img = w.image || (w.pages && w.pages[0]) || "";
+  const search = [w.title, w.role, places(w), w.platform, w.credits, w.summary, eps.map(e => e.title).join(" ")].join(" ").toLowerCase();
+  const href = pageHref(rel, workPath(w.id));
+  let h = `<div class="row" data-id="${w.id}" data-href="${href}" data-formats="${w.formats.join(" ")}" data-sort="${w.sort}" data-search="${esc(search)}"${img ? ` data-img="${esc(rel + img)}"` : ""} data-kicker="${esc(formats(w) + " · " + w.year)}" data-title="${esc(w.title)}" data-k="${w.formats[0]}">
+  <span class="y">${esc(w.year)}</span>
+  <span class="t"><a href="${href}">${esc(w.title)}</a>${sub}${tog}<span class="mrole">${esc(w.role)}</span></span>
+  <span class="f" title="${esc(formats(w))}"><span class="mks">${marks(w)}</span><span class="visually-hidden">${esc(formats(w))}</span></span>
+  <span class="r">${esc(w.role)}</span>
+  <span class="p">${esc(places(w))}</span>
+</div>`;
+  h += eps.map(e => `<div class="row ep" hidden data-parent="${w.id}" data-href="${href}"${e.image ? ` data-img="${esc(rel + e.image)}"` : ""}>
+  <span class="y"></span><span class="t">${esc(e.title)}</span><span class="f">${esc(e.dur)}</span><span class="r"></span><span class="p"></span>
+</div>`).join("");
+  return h;
+}
+
+function homePage() {
+  const rel = "";
+  const count = k => WORKS.filter(w => k === "all" || (k === "selected" ? w.formats.some(f => SELECTED.includes(f)) : w.formats.includes(k))).length;
+  const btn = (k, label, m) => `<button type="button" data-filter="${k}" aria-pressed="${k === "selected"}">${m ? mark(k) : ""}${label}<sup>${count(k)}</sup></button>`;
+  const body = `<h1 class="lede">${esc(SITE.tagline)}</h1>
+<div class="tools">
+  <div class="filters" role="group" aria-label="Filter by format">${btn("selected", "Selected")}${btn("all", "All")}<span class="sep" aria-hidden="true"></span>${FORMATS.map(f => btn(f.key, f.label, true)).join("")}</div>
+  <label class="mono find"><span class="mute">Find</span><input id="q" class="search" type="search" placeholder="title, island, collaborator"></label>
+</div>
+<div class="ledger">
+  <div class="head"><span><button type="button" data-sort-key="year" data-active="true">Year ↓</button></span><span><button type="button" data-sort-key="title">Title</button></span><span class="f">Format</span><span>Role</span><span class="p">Place</span></div>
+  <div id="rows">
+${sorted.map(w => rowHTML(w, rel)).join("\n")}
+  </div>
+  <p class="empty" hidden>Nothing matches.</p>
+</div>`;
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": `${BASE}/#website`, url: `${BASE}/`, name: SITE.name, description: SITE.tagline, publisher: { "@id": PERSON_ID }, inLanguage: "en" },
+    personLD(),
+    { "@type": "ItemList", name: "Works", itemListElement: sorted.map((w, i) => ({ "@type": "ListItem", position: i + 1, url: abs(workPath(w.id)), name: w.title })) },
+  ] };
+  return layout({ rel, path: "", section: "index", title: `${SITE.name} · Filmmaker, curator and translator`, description: clip(ABOUT.bio.slice(0, 2).join(" ")), body, jsonld });
+}
+
+function workPage(w) {
+  const rel = "../../";
+  const idx = sorted.findIndex(x => x.id === w.id);
+  const prev = sorted[(idx - 1 + sorted.length) % sorted.length], next = sorted[(idx + 1) % sorted.length];
+  const dl = [["Year", esc(w.year)], ["Format", `<span class="mks">${marks(w)}</span>${esc(formats(w))}`], ["Role", esc(w.role)], ["Place", esc(places(w))], ["Platform", esc(w.platform)], ["Length", w.episodes ? `${w.episodes.length} films` : ""]]
+    .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  let hero = "";
+  if (w.vimeo) {
+    const m = w.vimeo.match(/vimeo\.com\/(\d+)(?:\/([a-z0-9]+))?/i);
+    const src = m ? `https://player.vimeo.com/video/${m[1]}${m[2] ? "?h=" + m[2] : ""}` : "";
+    hero = `<figure class="hero" data-embed="${esc(src)}" data-title="${esc(w.title)}">${w.image ? `<img src="${rel}${esc(w.image)}" alt="Still from ${esc(w.title)}">` : `<div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(w.year)}</span><b>${esc(w.title)}</b></div>`}<figcaption class="mono"><a href="${esc(w.vimeo)}" rel="noopener">Watch on Vimeo ↗</a></figcaption></figure>`;
+  } else if (w.image) hero = `<figure class="hero"><img src="${rel}${esc(w.image)}" alt="Still from ${esc(w.title)}"></figure>`;
+  else if (!isReading(w) && !w.audio) hero = `<figure class="hero"><div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(places(w) || w.year)}</span><b>${esc(w.title)}</b></div></figure>`;
+
+  const listen = w.audio || w.embeds ? `<section class="sect"><h2>Listen</h2><ul class="list tracks">${(w.audio || []).map((t, i) =>
+    `<li><button type="button" class="play" data-src="${rel}${esc(t.src)}" data-track="${esc(t.title)}" data-work="${esc(w.title)}"${t.note ? ` data-note="${esc(t.note)}"` : ""} aria-label="Play ${esc(t.title)}">▶</button><span class="tt">${esc(t.title)}</span>${t.note ? `<span class="tag">${esc(t.note)}</span>` : ""}<span class="mono mute dur"></span><span class="prog"></span></li>`).join("")}</ul>
+    ${(w.embeds || []).map(e => `<div class="embed" data-embed="${esc(e.src)}" data-title="${esc(e.title)}"><a class="mono" href="${esc(e.url || e.src)}" rel="noopener">${esc(e.title)} ↗</a></div>`).join("")}</section>` : "";
+  const eps = w.episodes ? `<section class="sect"><h2>Films in the series · ${w.episodes.length}</h2><div class="eps">${w.episodes.map(e =>
+    `<figure>${e.image ? `<img src="${rel}${esc(e.image)}" alt="${esc(e.title)}, from ${esc(w.title)}" loading="lazy" width="672" height="266">` : ""}<figcaption><span>${esc(e.title)}</span><span class="mono mute">${esc(e.dur)}</span></figcaption></figure>`).join("")}</div>
+    <p class="mono mute" style="margin-top:14px"><a href="${esc(SITE.vimeoChannel)}" rel="noopener">Watch the series on Vimeo ↗</a></p></section>` : "";
+  const reader = (w.pages && w.pages.length) || w.pdf ? `<section class="sect"><h2>Read</h2>
+    <div class="reader" tabindex="0" aria-label="Page viewer, use the arrow keys to turn pages" data-pages='${esc(JSON.stringify((w.pages || []).map(p => rel + p)))}'${w.pdf ? ` data-pdf="${rel}${esc(w.pdf)}"` : ""} data-title="${esc(w.title)}">
+      <div class="spread">${w.pages ? `<img src="${rel}${esc(w.pages[0])}" alt="${esc(w.title)}, page 1">` : ""}</div>
+      <div class="rbar mono"><button type="button" class="rprev" aria-label="Previous pages">←</button><span class="rpos"></span><button type="button" class="rnext" aria-label="Next pages">→</button><button type="button" class="rfull">Enlarge</button></div>
+    </div>${w.pdf ? `<p class="mono mute"><a href="${rel}${esc(w.pdf)}">Download PDF</a></p>` : ""}</section>` : "";
+  const venues = w.venues ? `<section class="sect"><h2>Presented</h2><ul class="list">${w.venues.map(v => `<li>${esc(v)}</li>`).join("")}</ul></section>` : "";
+  const links = w.links ? `<section class="sect"><h2>Links</h2><ul class="list">${w.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a></li>`).join("")}</ul></section>` : "";
+  const rel2 = w.related ? `<section class="sect"><h2>${w.id === "archipelago-network" ? "Works and projects" : "Related"}</h2><ul class="list">${w.related.filter(r => byId[r]).map(r => { const x = byId[r]; return `<li class="rl"${x.image ? ` data-img="${rel}${esc(x.image)}"` : ""} data-kicker="${esc(formats(x) + " · " + x.year)}" data-title="${esc(x.title)}" data-k="${x.formats[0]}"><span class="mks">${marks(x)}</span><a href="${pageHref(rel, workPath(r))}">${esc(x.title)}</a> <span class="mono mute">${esc(x.year)} · ${esc(x.role)}</span></li>`; }).join("")}</ul></section>` : "";
+  const text = (w.text || []).map(p => `<p>${esc(p)}</p>`).join("");
+  const body = `<div class="workbar mono">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${pageHref(rel, "")}">Index</a> / <span>${esc(formats(w))}</span></nav>
+  <nav class="pn-nav" aria-label="More works">
+    <a href="${pageHref(rel, workPath(prev.id))}" rel="prev" title="${esc(prev.title)}"><span aria-hidden="true">←</span> <span class="lbl">Previous</span></a>
+    <span class="pos">${idx + 1} / ${sorted.length}</span>
+    <a href="${pageHref(rel, workPath(next.id))}" rel="next" title="${esc(next.title)}"><span class="lbl">Next</span> <span aria-hidden="true">→</span></a>
+  </nav>
+</div>
+<article class="work">
+  <h1>${esc(w.title)}</h1>
+  <aside class="meta"><dl>${dl}</dl></aside>
+  <div class="body">
+    ${w.summary ? `<p class="sum">${esc(w.summary)}</p>` : ""}
+    ${hero}${listen}
+    ${text ? `<div class="prose">${text}</div>` : ""}
+    ${w.credits ? `<p class="credits">${esc(w.credits)}</p>` : ""}
+    ${reader}${eps}${venues}${links}${rel2}
+    <p class="endnext mono"><a href="${pageHref(rel, workPath(next.id))}">Next: ${esc(next.title)} →</a></p>
+  </div>
+</article>`;
+  const desc = clip(`${w.summary || ""} ${w.role} · ${formats(w)} · ${w.year}${places(w) ? " · " + places(w) : ""}.`);
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { ...workLD(w) },
+    person,
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Index", item: `${BASE}/` }, { "@type": "ListItem", position: 2, name: w.title, item: abs(workPath(w.id)) }] },
+  ] };
+  const ogImg = fs.existsSync(path.join(ROOT, "og", `${w.id}.jpg`)) ? `og/${w.id}.jpg` : (w.image || null);
+  return layout({ rel, path: workPath(w.id), section: "index", title: `${w.title} (${w.year}) · ${SITE.name}`, description: desc, image: ogImg, body, jsonld, hasPlayer: !!w.audio });
+}
+
+const PLACE_GROUPS = [
+  ["Islands", ["Amorgos", "Antiparos", "Delos", "Koufonisia", "Milos", "Mykonos", "Naxos", "Paros", "Santorini", "Serifos", "Sifnos", "Syros", "Tinos"]],
+  ["Across the archipelago", ["Cyclades", "Aegean", "Mediterranean"]],
+  ["Athens and Piraeus", ["Athens", "Piraeus"]],
+  ["Elsewhere", ["São Paulo", "Santa Cruz", "Los Angeles", "Berlin", "Cairo", "Beirut"]],
+];
+function placesPage() {
+  const rel = "../";
+  const body = `<h1 class="lede">Works by the place they were made or shown.</h1><div class="places">${PLACE_GROUPS.map(([g, ps]) => {
+    const rows = ps.map(p => {
+      const ws = WORKS.filter(w => (w.places || []).includes(p)).sort((a, b) => b.sort - a.sort);
+      if (!ws.length) return "";
+      return `<div class="prow"><h3 class="pn">${esc(p)}</h3><span class="pc">${String(ws.length).padStart(2, "0")}</span>
+        <span class="pw">${ws.map(w => `<a href="${pageHref(rel, workPath(w.id))}" class="rl"${w.image ? ` data-img="${rel}${esc(w.image)}"` : ""} data-kicker="${esc(formats(w) + " · " + w.year)}" data-title="${esc(w.title)}" data-k="${w.formats[0]}">${mark(w.formats[0])}${esc(w.title)}</a>`).join(" ")}</span></div>`;
+    }).join("");
+    return `<section class="pgroup"><h2>${g}</h2>${rows}</section>`;
+  }).join("")}</div>`;
+  return layout({ rel, path: "places", section: "places", title: `Places · ${SITE.name}`, description: "Jacob Moe's films, sound works, exhibitions and research by island and city: Syros, Sifnos, Tinos, Serifos, Milos, Athens, São Paulo and more.", body, jsonld: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Places", url: abs("places"), about: { "@id": PERSON_ID } } });
+}
+
+function eventsPage() {
+  const rel = "../";
+  const iv = SITE.showInterviews && INTERVIEWS ? `<section class="pgroup" id="interviews"><h2>Interviews · ${INTERVIEWS.length}</h2>${INTERVIEWS.map(t => `<div class="trow"><span class="d">${esc(t.date)}</span><span><a href="${esc(t.link)}" rel="noopener">${esc(t.title)}</a> <span class="tag">${esc(t.lang)}</span></span><span class="v">${esc(t.outlet)}${t.by ? `, with ${esc(t.by)}` : ""} · ${esc(t.kind)}</span></div>`).join("")}</section>` : "";
+  const body = `<h1 class="lede">Talks, screenings and presentations, newest first.</h1>
+<section class="pgroup"><h2>Events · ${EVENTS.length}</h2>
+${EVENTS.map(t => `<div class="trow"><span class="d">${esc(t.date)}</span><span>${t.link ? `<a href="${esc(t.link)}" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</span><span class="v">${esc(t.venue)}</span></div>`).join("\n")}
+</section>${iv}`;
+  const jsonld = { "@context": "https://schema.org", "@type": "ItemList", name: "Events", itemListElement: EVENTS.map((e, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Event", name: e.title, location: { "@type": "Place", name: e.venue }, performer: { "@id": PERSON_ID }, ...(e.link ? { url: e.link } : {}) } })) };
+  return layout({ rel, path: "events", section: "events", title: `Events · ${SITE.name}`, description: "Talks, lectures, screenings and presentations by Jacob Moe, from Delos and Athens to Berlin, Amsterdam, Tokyo and Philadelphia.", body, jsonld });
+}
+
+function aboutPage() {
+  const rel = "../";
+  const body = `<h1 class="visually-hidden">About ${esc(SITE.name)}</h1><div class="about">
+  <div class="bio">${ABOUT.bio.map(p => `<p>${esc(p)}</p>`).join("")}
+    <p class="contact"><span class="mono mute">Contact</span><br>${emailLink()}</p></div>
+  <div>${ABOUT.cv.map(b => `<section class="cvblock"><h2>${esc(b.head)}</h2>${b.items.map(([y, t]) => `<div class="cvrow"><span>${esc(y)}</span><span>${esc(t)}</span></div>`).join("")}</section>`).join("")}</div>
+</div>`;
+  return layout({ rel, path: "about", section: "about", title: `About · ${SITE.name}`, description: clip(ABOUT.bio.join(" ")), body, jsonld: { "@context": "https://schema.org", "@type": "ProfilePage", url: abs("about"), mainEntity: personLD() } });
+}
+
+function notFound() {
+  const rel = "/"; // 404s can be served at any depth, so use root-absolute paths
+  return layout({ rel, path: "404", section: "", title: `Not found · ${SITE.name}`, description: "Page not found.", body: `<h1 class="lede">That page isn't here. Try the <a href="/">index</a>.</h1>` }).replace(/<link rel="canonical"[^>]*>\n/, "").replace("<head>", '<head>\n<meta name="robots" content="noindex">');
+}
+
+/* ---------- machine-readable files ---------- */
+function llmsTxt() {
+  const group = (label, keys) => {
+    const ws = sorted.filter(w => keys.includes(w.formats[0]));
+    return ws.length ? `## ${label}\n\n${ws.map(w => `- [${w.title}](${abs(workPath(w.id))}) (${w.year}, ${w.role}): ${clip(w.summary || (w.text || [])[0] || "", 220)}`).join("\n")}\n` : "";
+  };
+  return `# ${SITE.name}
+
+> ${clip(ABOUT.bio.join(" "), 700)}
+
+Every work has its own page with credits, places, venues and dates. Roles are stated per work: where an organisation is named (Archipelago Network, Syros International Film Festival), it is the platform, and the role column says what Jacob Moe did.
+
+- [About and CV](${abs("about")})
+- [Events: talks and screenings](${abs("events")})
+- [Works by place](${abs("places")})
+- [Sitemap](${BASE}/sitemap.xml)
+
+${group("Films", ["film"])}
+${group("Sound and radio", ["sound"])}
+${group("Exhibitions", ["exhibition"])}
+${group("Programmes and festivals", ["programme"])}
+${group("Production", ["production"])}
+${group("Research", ["research"])}
+${group("Texts", ["text"])}
+${group("Translations", ["translation"])}
+## Contact
+
+Contact details are on the About page: ${abs("about")}
+`;
+}
+function sitemap() {
+  const urls = ["", "places", "events", "about", ...sorted.map(w => workPath(w.id))];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => { const w = u.startsWith("works/") ? byId[u.slice(6)] : null; return `  <url><loc>${abs(u)}</loc><lastmod>${TODAY}</lastmod>${w && w.image ? `<image:image><image:loc>${BASE}/${w.image}</image:loc></image:image>` : ""}</url>`; }).join("\n")}
+</urlset>
+`;
+}
+const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${BASE}/sitemap.xml
+`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#141617"/><path d="M8 11h16M8 16h16M8 21h10" stroke="#f1f2ef" stroke-width="2.4"/></svg>`;
+
+/* ---------- write ---------- */
+function write(rel, content) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); }
+function copyDir(src) { const s = path.join(ROOT, src); if (!fs.existsSync(s)) return; fs.cpSync(s, path.join(OUT, src), { recursive: true }); }
+
+fs.rmSync(OUT, { recursive: true, force: true });
+write("index.html", homePage());
+WORKS.forEach(w => write(`${workPath(w.id)}/index.html`, workPage(w)));
+write("places/index.html", placesPage());
+write("events/index.html", eventsPage());
+write("about/index.html", aboutPage());
+write("404.html", notFound());
+write("sitemap.xml", sitemap());
+write("robots.txt", robots());
+write("llms.txt", llmsTxt());
+write("favicon.svg", favicon);
+if (fs.existsSync(path.join(ROOT, "apple-touch-icon.png"))) fs.copyFileSync(path.join(ROOT, "apple-touch-icon.png"), path.join(OUT, "apple-touch-icon.png"));
+if (SITE.domain && !PREVIEW) write("CNAME", SITE.domain + "\n");
+write(".nojekyll", "");
+fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
+["style.css", "app.js"].forEach(f => fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, "assets", f)));
+["img", "audio", "scans", "fonts", "og"].forEach(copyDir);
+console.log(`Built ${WORKS.length + 5} pages into ${path.relative(ROOT, OUT)}/`);
