@@ -153,6 +153,7 @@ ${hasPlayer ? `<div class="player" hidden role="region" aria-label="Audio player
   ${emailLink("mono")}
 </footer>
 <script src="${asset(rel, "assets/app.js")}" defer></script>
+${!PREVIEW && SITE.cfAnalytics ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.cfAnalytics}"}'></script>` : ""}
 </body>
 </html>
 `;
