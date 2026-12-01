@@ -181,9 +181,6 @@ window.WORKS = [
       "The evening drew on more than five years of research with island partners: the Amorgos Professional Fishing Association, boatyards on Syros, Paros and Koufonisia, and local folklore museums and archives across the region. The films and recordings have since been used in advocacy to Greek ministries, against the subsidised destruction of wooden fishing boats and for the rights of Cycladic fishing communities.",
     ],
     credits: "Conceived by Archipelago Network · Artistic direction Jacob Moe · Commissioned by Art Explora · Chefs Theodoros Kassavetis and Stelios Theodorakis · Broadcast partner Aigaio FM 95.8, Syros · Event photographs Pinelopi Gerasimou / Art Explora Festival",
-    audio: [
-      { title: "Soundscape excerpt [to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
-    ],
     photos: [
       { src: "img/echoes-of-the-aegean/01-long-tables.jpg", caption: "Long tables on the quay at Gate E8" },
       { src: "img/echoes-of-the-aegean/02-fish.jpg", caption: "Fish prepared on the quay" },
@@ -209,10 +206,7 @@ window.WORKS = [
       "Between shows, field recordings of Komi and Tinos played on a loop. The week included sound walks, tributes and a live pop-up event in the village square. The station was based at Komi's Centre of Creative Activities for Children."
     ],
     credits: "Concept and realisation Jacob Moe · Kinono Tinos Art Gathering with the Local Community of Komi, Skalados, Krokos and Perastra and Tinos Municipality · Contributors include Hypercomf (Paola Palavidi, Ioannis Koliopoulos), Christos Fonsos, Alekos Florakis, Maria Denekaria",
-    audio: [
-      { title: "Locations [episode to come]", src: "audio/demo-drone.mp3", note: "placeholder audio" },
-      { title: "Songs [episode to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
-    ],
+    audio: [{"title":"Markos Vidalis and Mathaios Bousetil","src":"r2/radio-komi/vidalis-bousetil.mp3","note":"1 May 2022"},{"title":"Christos Fonsos","src":"r2/radio-komi/christos-fonsos.mp3","note":"2 May 2022"},{"title":"Myrsini choir","src":"r2/radio-komi/myrsini-choir.mp3","note":"6 May 2022"},{"title":"Fonsos, mixdown","src":"r2/radio-komi/fonsos-mixdown.mp3","note":"7 May 2022"},{"title":"Vidos","src":"r2/radio-komi/vidos.mp3","note":"7 May 2022"},{"title":"Tribute to Petros Panorios","src":"r2/radio-komi/petros-panorios-tribute.mp3"}],
     photos: [
       { src: "img/radio-komi/01-sound-walk.jpg", caption: "Recording a sound walk above Komi, May 2022" },
     ],
@@ -234,9 +228,7 @@ window.WORKS = [
       "Other artists in the exhibition: Nikos Markou, Hira Nabi, Eftihis Patsourakis, Georges Salameh and Lena-Maria Thüring."
     ],
     credits: "Jacob Moe · Two-channel sound installation with archival postcard · The Sea Around Us, curated by Maria-Thalia Carras, exhibition text by Manto Psarelli, TAVROS, Athens 2022–23",
-    audio: [
-      { title: "Ports of Call [excerpt to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
-    ],
+    audio: [{"title":"Ports of Call, channel 2","src":"r2/ports-of-call/chapter-2.mp3","note":"2022"}],
     venues: [
       "The Sea Around Us, TAVROS, Athens — 14 Oct 2022 – 18 Jan 2023",
       "Talk: “Technogeographies of Wooden Boatbuilding: Syros”, with Iris Lykourioti, TAVROS — 18 Jan 2023",
@@ -267,6 +259,7 @@ window.WORKS = [
     venues: ["Metamorphoses, Episode 6, A FOREST, Kallidromiou 40, Athens — 1–4 Mar 2023"],
     links: [{ label: "NEON: Transformations", url: "https://neon.org.gr/en/exhibition/transformations/" }],
     related: ["peripheral-soundings", "radio-komi"],
+    audio: [{"title":"Conversation with Marianthi Kaplanoglou on Greek folk tales","src":"r2/kykladika-paramythia/kaplanoglou-conversation.mp3","note":"in Greek"}],
   },
   {
     id: "peripheral-soundings",
@@ -331,6 +324,7 @@ window.WORKS = [
     venuesLabel: "Cycles",
     links: [{ label: "saracura.net", url: "http://saracura.net/" }],
     related: ["saracura"],
+    audio: [{"title":"Cycle I: Bela Vista","src":"r2/radio-saracura/cycle-1-bela-vista.mp3","note":"2018"},{"title":"Cycle I: Vai-Vai","src":"r2/radio-saracura/cycle-1-vai-vai.mp3","note":"2018"},{"title":"Cycle I: Teatro Oficina","src":"r2/radio-saracura/cycle-1-oficina.mp3","note":"2018"},{"title":"Cycle I: Suely Rolnik","src":"r2/radio-saracura/cycle-1-suely.mp3","note":"2018"},{"title":"Cycle I: Tavares","src":"r2/radio-saracura/cycle-1-tavares.mp3","note":"2018"},{"title":"Cycle I: Casé","src":"r2/radio-saracura/cycle-1-case.mp3","note":"2018"},{"title":"Cycle II: field recording, 27 August 2019","src":"r2/radio-saracura/cycle-2-2019-08-27.mp3","note":"2019"},{"title":"Cycle II: Instituto Bixiga, 11 September 2019","src":"r2/radio-saracura/cycle-2-2019-09-11-instituto-bixiga.mp3","note":"2019"},{"title":"Cycle II: bird census with Marta Argel, 12 September 2019","src":"r2/radio-saracura/cycle-2-2019-09-12-marta-argel.mp3","note":"2019"}],
   },
   {
     id: "cinema-brasileiro-sotaque",
@@ -345,9 +339,7 @@ window.WORKS = [
       "Rádio USP has been on air since 1977 as the University of São Paulo's public, cultural and educational station, broadcasting on 93.7 FM across greater São Paulo, with a sister station in Ribeirão Preto on 107.9 since 2004. It carries no advertising, and its mix of university journalism, debate and music from jazz and samba to classical won the São Paulo Art Critics' Association (APCA) award for best music programming in 2000. Its audience is a city-wide public of students, academics and listeners looking for what the commercial dial doesn't play."
     ],
     credits: "Hosted and produced by Jacob Moe",
-    audio: [
-      { title: "Episode 1, with Paulo Betti [to come]", src: "audio/demo-drone.mp3", note: "placeholder audio" },
-    ],
+    audio: [{"title":"5 May 2016","src":"r2/cinema-brasileiro/2016-05-05.mp3","note":"first episode"},{"title":"12 May 2016","src":"r2/cinema-brasileiro/2016-05-12.mp3"},{"title":"26 May 2016","src":"r2/cinema-brasileiro/2016-05-26.mp3"},{"title":"23 June 2016: Glauber Rocha","src":"r2/cinema-brasileiro/2016-06-23-glauber-rocha.mp3"}],
     venues: ["Rádio USP 93.7 FM, São Paulo — from 5 May 2016, weekly for nine months"],
     links: [{ label: "Jornal da USP", url: "https://jornal.usp.br/cultura/radio-usp-estreia-programa-sobre-cinema-brasileiro/" }],
   },
