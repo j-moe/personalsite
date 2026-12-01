@@ -267,6 +267,7 @@ main { flex: 1; padding: 0 var(--gut) 64px; outline: none; }
 .hero iframe, .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
 .embed { margin-top: 12px; }
 .embed iframe { aspect-ratio: auto; height: 166px; background: transparent; }
+.embed iframe[src*="mixcloud"] { height: 120px; }
 .row .t .toggle { position: relative; z-index: 1; }
 
 /* ---------- Format column: icons only ---------- */

@@ -537,16 +537,29 @@ window.WORKS = [
   {
     id: "price-of-scotch",
     title: "The Price of Scotch",
-    year: "TBC", sort: 2014.5,
-    formats: ["sound"], role: "Host and producer",
+    year: "2014", sort: 2014.8,
+    formats: ["sound"], role: "Host, producer",
     places: ["Athens"], platform: "Amagi Radio",
-    summary: "A radio show on Amagi Radio, Athens. [Details to come.]",
-    text: ["A programme for Amagi Radio, an Athens internet radio station that is no longer broadcasting. [Years, format and description to come.]"],
-    credits: "Jacob Moe · Amagi Radio, Athens",
-    audio: [
-      { title: "Episode [to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
+    image: "img/price-of-scotch.jpg",
+    summary: "A themed Friday-night broadcast out of Athens on Amagi Radio: lounge, future sound, interviews and audio play.",
+    text: [
+      "“Friday nights out of Athens live with AMAGI RADIO, a signature malt blend.” The Price of Scotch was a themed weekly broadcast on Amagi Radio, an Athens internet station, running from October to December 2014. Each two-hour show moved through lounge, jazz, house and future sound, mixing interviews, live poetry and audio play, with segments called in from Berlin, Los Angeles and Miami.",
+      "Themes ranged from Duchamp and Jasper Johns to cinemascope, cumbia and a descent to the earth's core, and the season closed with a three-part audio sermon, best heard in a cathedral."
     ],
-    venues: ["Amagi Radio, Athens"],
+    credits: "Hosted and produced by Jacob Moe · Amagi Radio, Athens · Oct–Dec 2014 · 8 broadcasts (9 recordings)",
+    embeds: [
+      { title: "10.24 Broadcast: Bossa, New Brazil and Jasper Johns · 24 Oct 2014 · 2:00:53", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2F1024-broadcast-bossa-new-brazil-and-jasper-johns%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/1024-broadcast-bossa-new-brazil-and-jasper-johns/" },
+      { title: "10.10 Broadcast: Smooth Glitch, Future Sound, Duchamp · 10 Oct 2014 · 2:00:53", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2F1010-broadcast-smooth-glitch-future-sound-duchamp%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/1010-broadcast-smooth-glitch-future-sound-duchamp/" },
+      { title: "10.3 Broadcast: Dettman, Live Poetry, Sailing · 3 Oct 2014 · 2:00:20", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2F103-broadcast-dettman-live-poetry-sailing%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/103-broadcast-dettman-live-poetry-sailing/" },
+      { title: "31.10 Broadcast: Raoül Dukes, Ether, Debussy in Japan · 31 Oct 2014, part 1 · 58:43", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2F3110-broadcast-rao%C3%BCl-dukes-ether-debussy-in-japan%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/3110-broadcast-rao%C3%BCl-dukes-ether-debussy-in-japan/" },
+      { title: "Babylon · 31 Oct 2014, part 2 · 59:44", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2Fbabylon-22%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/babylon-22/" },
+      { title: "Scotch ’n Film: Marilyn Monroe, Italian Canticles, Pina Bausch, Replicants · Nov 2014 · 2:00:18", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2Fscotch-n-film-marilyn-monroe-italian-canticles-pina-bausch-replicants%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/scotch-n-film-marilyn-monroe-italian-canticles-pina-bausch-replicants/" },
+      { title: "Scotch ’n Soothe: Cumbia, Jurassic, Nu Disco, Pharoah Sanders · Nov 2014 · 1:59:00", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2Fscotch-n-soothe-cumbia-jurassic-live-segment-nu-disco-pharaoh-sanders%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/scotch-n-soothe-cumbia-jurassic-live-segment-nu-disco-pharaoh-sanders/" },
+      { title: "Journey to the Molten Earth’s Core · Dec 2014 · 1:55:54", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2Fthe-price-of-scotch-journey-to-the-molten-earths-core%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/the-price-of-scotch-journey-to-the-molten-earths-core/" },
+      { title: "The Last Sip: The Final 2014 Scotch · Dec 2014 · 2:00:10", src: "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2FTheAthensBroadcast%2Fthe-last-sip-the-final-2014-scotch%2F", url: "https://www.mixcloud.com/TheAthensBroadcast/the-last-sip-the-final-2014-scotch/" },
+    ],
+    venues: ["Amagi Radio, Athens — Fridays, Oct–Dec 2014"],
+    links: [{ label: "All shows on Mixcloud", url: "https://www.mixcloud.com/TheAthensBroadcast/" }],
   },
 
   /* ---------------- TEXTS ---------------- */
