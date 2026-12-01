@@ -543,12 +543,18 @@ window.WORKS = [
     title: "Desktop Shortcuts",
     year: "2021–22", sort: 2022.2,
     formats: ["research"], role: "Co-convener",
-    places: ["Berlin"], platform: "Whole Life Academy, HKW",
-    summary: "A workshop on the desktop as archive, with eight artists.",
-    text: ["A hybrid online and in-person workshop of the Whole Life Academy that treated the computer desktop as an archival site. It resulted in a simplified database of hyperlinks and a poetic game of disorder."],
-    credits: "Co-convened by Jacob Moe",
-    venues: ["Whole Life Academy, Haus der Kulturen der Welt, Berlin — 2021–22"],
-    links: [{ label: "Whole Life Academy", url: "https://wholelife.hkw.de/desktop-shortcuts-databases-simulations/" }],
+    places: ["Berlin"], platform: "The Whole Life Academy, HKW",
+    image: "img/desktop-shortcuts.jpg",
+    summary: "A six-month online workshop on the desktop as an archival site and method, co-convened for HKW's Whole Life Academy.",
+    text: [
+      "The desktop began as a flat surface for completing a task, often a collective one: a fixed meeting place around which different people gather. Desktop Shortcuts took the word's migration into computing as more than a metaphor, and asked what it means to treat the computer desktop as an archival site and an archival method.",
+      "Co-convened with Geli Mademli and Marie Schamboeck for the second edition of the Whole Life Academy at Haus der Kulturen der Welt, the workshop met online from October 2021 to March 2022 with seven artists and researchers: Lawrence Alexander, Shobun Baile, Stella N. Christou, Rosemary Grennan, Andi Johnson, Felix Mittelberger and Erik Stein. Sessions moved between Harun Farocki, Aby Warburg, a visit to the Vilém Flusser Archive and the participants' own screens.",
+      "It ended in two outputs. Erik Stein and Rosemary Grennan built an autonomously hosted, deliberately simple database of the links and references behind each participant's practice. Stella N. Christou's ABOULOmania, made with Field—Effect Transistors, is a poetic game of disorder: a simulated desktop where shortcuts become the things needed for dinner, after Nikola Tesla's rituals at the table, in a process that leads to everything except eating."
+    ],
+    credits: "Convened by Geli Mademli, Jacob Moe and Marie Schamboeck · Participants: Lawrence Alexander, Shobun Baile, Stella N. Christou, Rosemary Grennan, Andi Johnson, Felix Mittelberger, Erik Stein · Image: ABOULOmania, courtesy of Stella N. Christou",
+    venues: ["The Whole Life Academy, Haus der Kulturen der Welt, Berlin (online) — Oct 2021 – Mar 2022"],
+    links: [{ label: "Workshop findings on The Whole Life", url: "https://wholelife.hkw.de/desktop-shortcuts-databases-simulations/" }],
+    related: ["desktop-digital-culture", "archive-and-its-double"],
   },
 
 
