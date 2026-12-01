@@ -555,8 +555,7 @@ window.WORKS = [
     text: [
       "Written for Shipped, a 16-page magazine on the industrial, maritime and artistic histories of Syros, published by Pink House Press for the Young Patrons of the Cycladic Museum's summer weekend in Ermoupolis, May 2022. The essay draws on fieldwork for the Archipelago Network's research on traditional boatbuilding on Syros.",
       "From the essay:",
-      "“Scattered along the sloping hill of the prehistoric settlement of Kastri on Syros’s northern edge, one finds dozens of stone engravings depicting ancient ships in assorted shapes and sizes: long, narrow triremes, small cargo ships, elementary vessels with no deck, three masted frigates with giant sails unfurled. Etched over the course of millennia, they chart a lithic history of the island’s naval and maritime traditions.",
-      "It is these ships I think of as I visit the historic Tarsanas Shipyard on a bright, cool morning in the fall of 2021. The shipyard was established in 1860, back when Syros was home to the largest scale boatbuilding activity in Greece; today, it is the oldest traditional shipyard still active on the island. Its owner, Makis Mavrikos, is a fourth generation boatbuilder, the latest in a lineage that have built thousands of boats over the years.”"
+      "“It is a difficult craft to learn,” Makis tells me. “You need several years just to learn the names of all the tools involved.” We walk through the workshop as he pulls dusty tools and pieces of wood down from the rafters, using them to illustrate the three traditional methods of boatbuilding passed experientially from generation to generation: the half-model, the ingenious single mold, and finally the lofting floor, the most advanced and precise method of all. At first glance, the lofting floor resembles a massive, multicolored kinetic painting: hundreds of lines, red, blue, green and yellow, arranged in closely woven, intersecting curves. Makis continues: “Each one represents a specific part of a particular boat. When the floor filled up with lines, we would paint it over and start again. And they always used to tell the kids working here to leave the workshop when my uncle designed using the lofting floor. It was a closely guarded family secret.”"
     ],
     credits: "Jacob Moe · In Shipped (PHp n. 102), Pink House Press, Syros 2022 · Design by Ersi Varveri and Gijs Waterschoot · 30 × 25 cm, 16 pp., edition of 300",
     venues: ["Young Patrons of the Cycladic Museum summer weekend, Ermoupolis — May 2022"],
@@ -564,7 +563,22 @@ window.WORKS = [
     links: [{ label: "Pink House Press", url: "https://pinkhousepress.org/shipped/" }],
     related: ["boatbuilding-on-syros", "crafts-of-the-sea"],
   },
-  { id: "desktop-digital-culture", title: "Desktop as Digital Culture: A Conversation with Dragan Espenschied", year: "2022", sort: 2022.5, formats: ["text"], role: "Author", places: ["Berlin"], platform: "HKW", summary: "In Proximities: Folded Readings on the Archival." },
+  {
+    id: "desktop-digital-culture",
+    title: "Desktop as Digital Culture: A Conversation with Dragan Espenschied",
+    year: "2022", sort: 2022.5,
+    formats: ["text"], role: "Author",
+    places: ["Berlin"], platform: "HKW, Whole Life Academy",
+    image: "img/desktop-digital-culture.jpg",
+    summary: "A conversation with artist and digital preservationist Dragan Espenschied, opening Proximities: Folded Readings on the Archival (HKW, 2022).",
+    text: [
+      "The opening contribution to Proximities: Folded Readings on the Archival, a publication by Haus der Kulturen der Welt drawing on the research of the Whole Life Academy, an interdisciplinary and collaborative programme on archival positions, infrastructures and materialities.",
+      "Designed as a folded object rather than a bound book, Proximities sets its contributions in close proximity, letting them overlap and fold into one another so that readers can form their own constellations of text, image and concept."
+    ],
+    credits: "Jacob Moe with Dragan Espenschied · In Proximities: Folded Readings on the Archival, ed. Priyanka Basu, Naz Cuguoğlu, Ann Harezlak, Lama El Khatib, Sonja Mattes, Marie Schamboeck and Ting Tsou · Haus der Kulturen der Welt, Berlin 2022 · 16 pp., folded paperback with insert · ISBN 978-3-00-071818-2",
+    links: [{ label: "HKW publication page", url: "https://archiv.hkw.de/en/media/publikationen/2022_publikationen/publikation_proximities_folded_readings_on_the_archival.php" }],
+    related: ["archive-and-its-double", "desktop-shortcuts"],
+  },
   { id: "archive-and-its-double", title: "The Archive and its Double", year: "2022", sort: 2022.45, formats: ["text"], role: "Co-author", places: ["Berlin"], platform: "Whole Life Academy, HKW", image: "img/archive-and-its-double.jpg", summary: "With Geli Mademli and Marie Schamboeck.", links: [{ label: "Read", url: "https://wholelife.hkw.de/the-archive-and-its-double/" }] },
   { id: "redefining-documentary", title: "Redefining a Documentary Practice", year: "2020", sort: 2020.5, formats: ["text"], role: "Author", places: [], platform: "Artworks", summary: "Artworks fellows blog." },
 
