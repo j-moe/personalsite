@@ -207,21 +207,25 @@ window.WORKS = [
     title: "Ports of Call",
     year: "2022", sort: 2022.8,
     formats: ["sound", "exhibition"], role: "Artist",
-    places: ["Athens", "Aegean"], platform: "TAVROS",
-    summary: "A latent soundscape of island sounds and songs, for The Sea Around Us.",
+    places: ["Athens", "Syros", "Aegean"], platform: "TAVROS",
+    image: "img/ports-of-call.jpg",
+    summary: "A two-channel soundscape on the boatbuilding traditions of Syros and the diasporic musical routes linking it to the Aegean, for The Sea Around Us at TAVROS.",
     text: [
-      "A latent soundscape for the group exhibition The Sea Around Us, made from familiar island sounds and songs gathered across the Aegean. Rather than mapping fixed locations, it follows an alternative timeline of itinerant movement from port to port.",
-      "Also shown: Pamphlet photo 3: Postcard sent from Hermoupolis to Istanbul. Other artists in the exhibition were Nikos Markou, Hira Nabi, Eftihis Patsourakis, Georges Salameh and Lena-Maria Thüring."
+      "For millennia, boats have connected the ports of the Aegean, carrying goods, people and ideas. Wooden boatbuilding, a living craft still practised in the region, flourished on Syros in the early nineteenth century, when refugees from the Dodecanese, Smyrna and other regional ports arrived in search of a safe haven, bringing with them maritime traditions and expertise as well as a diverse musical repertoire.",
+      "Ports of Call is a two-channel soundscape resonating with the boatbuilding traditions of Syros and the broader network of diasporic, musical routes connecting it with the Aegean and beyond. It weaves together songs from private collections across the South Aegean, interviews with boatbuilders and musicians, and field recordings in Hermoupolis and other Cycladic ports.",
+      "Commissioned for The Sea Around Us at TAVROS, Athens, curated by Maria-Thalia Carras, where it offered a latent soundscape for the exhibition: an alternative timeline built not on fixed localities but on itinerant movement echoing from port to port. The work was installed with a postcard sent from Hermoupolis to Istanbul.",
+      "Other artists in the exhibition: Nikos Markou, Hira Nabi, Eftihis Patsourakis, Georges Salameh and Lena-Maria Thüring."
     ],
-    credits: "Jacob Moe",
+    credits: "Jacob Moe · Two-channel sound installation with archival postcard · The Sea Around Us, curated by Maria-Thalia Carras, exhibition text by Manto Psarelli, TAVROS, Athens 2022–23",
     audio: [
       { title: "Ports of Call [excerpt to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
     ],
     venues: [
-      "The Sea Around Us, TAVROS, Athens — 14 Oct 2022 – 28 Jan 2023",
+      "The Sea Around Us, TAVROS, Athens — 14 Oct 2022 – 18 Jan 2023",
       "Talk: “Technogeographies of Wooden Boatbuilding: Syros”, with Iris Lykourioti, TAVROS — 18 Jan 2023",
     ],
     links: [{ label: "TAVROS", url: "https://tavros.space/projects/the-sea-around-us/" }],
+    related: ["boatbuilding-on-syros", "engraved-ships", "echoes-of-the-aegean"],
   },
   {
     id: "kykladika-paramythia",
@@ -373,13 +377,23 @@ window.WORKS = [
   {
     id: "city-symphonies",
     title: "City Symphonies",
-    year: "2016", sort: 2016.3,
-    formats: ["programme"], role: "Curator",
-    places: ["São Paulo"], platform: "Centro Cultural São Paulo",
-    summary: "Silent city films with live piano by Fábio Luz.",
-    text: ["A programme of silent city-symphony films with live piano accompaniment by Fábio Luz. [Films and description to come.]"],
-    credits: "Curated by Jacob Moe · Piano Fábio Luz",
-    venues: ["Centro Cultural São Paulo — April 2016"],
+    year: "2015–16", sort: 2016.3,
+    formats: ["programme"], role: "Curator, director",
+    places: ["São Paulo", "Sorocaba", "Tatuí", "Athens"], platform: "Cinema antigo com piano ao vivo",
+    image: "img/city-symphonies.jpg",
+    summary: "Silent films of interwar Athens with live piano by Fábio Luz, touring the state of São Paulo.",
+    text: [
+      "A touring programme of early Greek silent cinema with live piano accompaniment by Fábio Luz, presented in Brazil as Cinema antigo com piano ao vivo. Both films are portraits of Athens as much as stories set there: The Adventures of Villar (Joseph Hepp, 1927), a slapstick two-reeler in which Nikos Sfakianos's Chaplinesque Villar stumbles through the city's streets, cafés and ancient sites; and The Magician of Athens (Achilleas Madras, 1931), a melodrama assembled from footage begun in 1922 as The Gypsy of Athens, shot on location across the city and partly hand-coloured.",
+      "The programme toured the state of São Paulo in April 2015, where Fábio Luz paired the films with piano works by Ernesto Nazareth, Heitor Villa-Lobos and Edmundo Villani-Côrtes, and returned to the Centro Cultural São Paulo in 2016."
+    ],
+    credits: "Curated and directed by Jacob Moe · Piano: Fábio Luz · Image: The Adventures of Villar (Joseph Hepp, 1927)",
+    venues: [
+      "Sala Fundec, Sorocaba — 10 Apr 2015",
+      "Teatro Procópio Ferreira, Tatuí — 23 Apr 2015",
+      "Centro Cultural São Paulo — April 2016",
+    ],
+    links: [{ label: "Listing in Concerto, April 2015 (PDF)", url: "https://concerto.com.br/sites/default/files/abril-2015_site.pdf" }],
+    related: ["mostra-cinema-grego"],
   },
   {
     id: "amateur-films-cyclades",
