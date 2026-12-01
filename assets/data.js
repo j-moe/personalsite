@@ -147,18 +147,20 @@ window.WORKS = [
     year: "2019", sort: 2019.5,
     formats: ["film"], role: "Director",
     places: ["São Paulo", "Santa Cruz"], platform: "UC Santa Cruz, MFA thesis",
-    summary: "The transmissions of a buried river in São Paulo's Bixiga neighbourhood.",
+    image: "img/saracura.jpg",
+    summary: "A poetic short tracing the first broadcasts of Radio Saracura, a community radio in São Paulo's Bixiga neighbourhood.",
     text: [
-      "The transmissions of a subterranean river in São Paulo's Bixiga neighbourhood. Made as the film component of Radio Saracura, a community radio and participatory archive documenting Afro-Brazilian and Indigenous spatial and environmental histories of central São Paulo.",
+      "Radio Saracura is a community radio and archival project in Bixiga, in central São Paulo, celebrating the neighbourhood's overlapping Afro-Brazilian and Indigenous ecological and spatial resonances. It began in September 2018 with the Goethe-Institut São Paulo's “Goethe na Vila” residency, and continued in 2019 with a second transmission period focused on local ecologies.",
+      "Tracing the station's first cycle of broadcasts, this short film is a poetic exploration of interviews, spaces and sounds from Bixiga, a neighbourhood built over the buried Saracura river.",
       "MFA thesis in Social Documentation, University of California, Santa Cruz, supervised by Rick Prelinger, Guillermo Delgado and Anna Friz."
     ],
-    credits: "Directed by Jacob Moe",
+    credits: "Concept, sound, image and edit: Jacob Moe · 20 min",
     venues: [
       "Community screening, Bixiga, São Paulo — Aug 2019",
       "13th SocDoc Exhibition, Del Mar Theater, Santa Cruz — premiere, 12 June 2019",
     ],
-    vimeo: "https://vimeo.com/339180335/539aca3fb6",
-    links: [{ label: "Watch on Vimeo", url: "https://vimeo.com/339180335/539aca3fb6" }],
+    vimeo: "https://vimeo.com/339180335",
+    links: [{ label: "Watch on Vimeo", url: "https://vimeo.com/339180335" }],
     related: ["radio-saracura"],
   },
 
