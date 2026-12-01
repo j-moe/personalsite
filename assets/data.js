@@ -373,7 +373,7 @@ window.WORKS = [
     title: "Crafts of the Sea",
     year: "2024", sort: 2024.6,
     formats: ["exhibition"], role: "Co-curator",
-    places: ["Amorgos", "Athens", "Paros"], platform: "Archipelago Network",
+    places: ["Amorgos", "Athens", "Paros"], platform: "Archipelago Network", image: "img/crafts-of-the-sea.jpg",
     summary: "A touring exhibition of film, photography and archives on maritime trades.",
     text: ["A touring multimedia exhibition built from the Maritime Trades of the Cyclades research: video portraits, photographs and archival material on boatbuilding, fishing and seafaring, shown on Amorgos and Paros, where much of the material was gathered, and at the Goethe-Institut in Athens, with guided tours and open-air screenings."],
     credits: "Co-curated by Jacob Moe and Maurizio Borriello · Archipelago Network · With the Professional Fishing Association of Amorgos, Goethe-Institut Athen, Municipality of Paros and the 2024 Kapetaneika regatta · Supported by the Costas M. Lemos Foundation",
