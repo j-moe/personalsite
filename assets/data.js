@@ -543,7 +543,23 @@ window.WORKS = [
   { id: "seeds-soil-pots", title: "Seeds, Soil and Pots", year: "2024", sort: 2024.5, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Future Farmers / KIRKI", image: "img/seeds-soil-pots.jpg", summary: "In Seed Journey Pamphlet Series No. 9, Soil Horizon." },
   { id: "pottery-europeana", title: "Pottery of Sifnos: Ceramic Craft in the Greek Cyclades", year: "2023", sort: 2023.4, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Europeana", summary: "Online story.", links: [{ label: "Europeana", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" }] },
   { id: "digital-community-heritage", title: "Digital Community Heritage and Open Access", year: "2023", sort: 2023.3, formats: ["text"], role: "Co-author", places: [], platform: "Creative Commons", summary: "With the Creative Commons Open Culture working group.", links: [{ label: "Report", url: "https://cc-digital-community-heritage.pubpub.org/pub/report" }] },
-  { id: "4924800-seconds", title: "4.924.800 Seconds", year: "2022", sort: 2022.6, formats: ["text"], role: "Co-editor", places: ["Syros"], platform: "SIFF", pages: ["scans/siff-p01.jpg","scans/siff-p02.jpg","scans/siff-p03.jpg","scans/siff-p04.jpg","scans/siff-p05.jpg","scans/siff-p06.jpg","scans/siff-p07.jpg","scans/siff-p08.jpg"], summary: "Ten-year anniversary publication of SIFF, co-edited with Eva Vaslamatzi. Includes “Ten Frames”, with Cassandra Celestin and Aaron Khandros.", links: [{ label: "Catalogue", url: "https://syrosfilmfestival.org/10-years-siff-anniversary-catalogue/" }, { label: "“Ten Frames” (PDF)", url: "https://www.arsenal-berlin.de/assets/Archiv_Distribution/Text/Ten_Frames_SyrosInternationalFilmFestival.pdf" }] },
+  {
+    id: "4924800-seconds",
+    title: "4.924.800 Seconds",
+    year: "2022", sort: 2022.6,
+    formats: ["text"], role: "Author, translator",
+    places: ["Syros"], platform: "SIFF",
+    image: "img/4924800-seconds.jpg",
+    summary: "The ten-year publication of the Syros International Film Festival, with photographs, commissioned texts and an index of every event and location since 2013.",
+    text: [
+      "4.924.800 Seconds captures the Syros International Film Festival's first ten years through a series of photographs, commissioned texts and an extensive index of every Festival event since its inception in 2013, together with documentation of each location used across the island.",
+      "Jacob Moe contributed texts, including “Ten Frames” with Cassandra Celestin and Aaron Khandros, and worked on the translation and proofreading of the bilingual edition with Geli Mademli."
+    ],
+    credits: "Editor: Eva Vaslamatzi · Texts: James Bridle, Cassandra Celestin, Aaron Khandros, Geli Mademli, Jacob Moe, Eva Stefani · Photographs: Myrto Tzima, Alexandros Petrakis · Graphic design: OGUST · Printing: Future Format · Syros, July 2022, edition of 500",
+    pages: ["scans/siff-book-01.jpg","scans/siff-book-02.jpg","scans/siff-book-03.jpg"],
+    links: [{ label: "Catalogue", url: "https://syrosfilmfestival.org/10-years-siff-anniversary-catalogue/" }, { label: "“Ten Frames” (PDF)", url: "https://www.arsenal-berlin.de/assets/Archiv_Distribution/Text/Ten_Frames_SyrosInternationalFilmFestival.pdf" }],
+    related: ["siff"],
+  },
   {
     id: "engraved-ships",
     title: "Engraved Ships, Living Traditions",
