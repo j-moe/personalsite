@@ -49,6 +49,8 @@ function dims(rel) {
 }
 const wh = rel => { const d = dims(rel); return d ? ` width="${d[0]}" height="${d[1]}"` : ""; };
 const small = src => { const v = src.replace(/\.(jpe?g|png)$/i, ".w800.jpg"); return v !== src && fs.existsSync(path.join(ROOT, v)) ? v : null; };
+// audio sources: absolute URLs pass through; "r2/…" paths resolve to the audio host (Cloudflare R2); anything else is a file in this repo
+const audioSrc = (rel, src) => /^https?:/i.test(src) ? src : src.startsWith("r2/") ? `${(SITE.audioBase || "").replace(/\/$/, "")}/${src.slice(3)}` : `${rel}${src}`;
 const heroCls = w => { const d = w.image && dims(w.image); return d && d[1] > d[0] * 1.05 ? " portrait" : ""; };
 const heroAlt = w => w.imageAlt || (w.formats[0] === "film" || w.vimeo ? `Still from ${w.title}` : w.title);
 
@@ -244,7 +246,7 @@ function workPage(w) {
   else if (!isReading(w) && !w.audio) hero = `<figure class="hero"><div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(places(w) || w.year)}</span><b>${esc(w.title)}</b></div></figure>`;
 
   const listen = w.audio || w.embeds ? `<section class="sect"><h2>Listen</h2><ul class="list tracks">${(w.audio || []).map((t, i) =>
-    `<li><button type="button" class="play" data-src="${rel}${esc(t.src)}" data-track="${esc(t.title)}" data-work="${esc(w.title)}"${t.note ? ` data-note="${esc(t.note)}"` : ""} aria-label="Play ${esc(t.title)}">▶</button><span class="tt">${esc(t.title)}</span>${t.note ? `<span class="tag">${esc(t.note)}</span>` : ""}<span class="mono mute dur"></span><span class="prog"></span></li>`).join("")}</ul>
+    `<li><button type="button" class="play" data-src="${esc(audioSrc(rel, t.src))}" data-track="${esc(t.title)}" data-work="${esc(w.title)}"${t.note ? ` data-note="${esc(t.note)}"` : ""} aria-label="Play ${esc(t.title)}">▶</button><span class="tt">${esc(t.title)}</span>${t.note ? `<span class="tag">${esc(t.note)}</span>` : ""}<span class="mono mute dur"></span><span class="prog"></span></li>`).join("")}</ul>
     ${(w.embeds || []).map(e => `<div class="embed" data-embed="${esc(e.src)}" data-title="${esc(e.title)}"><a class="mono" href="${esc(e.url || e.src)}" rel="noopener">${esc(e.title)} ↗</a></div>`).join("")}</section>` : "";
   const eps = w.episodes ? `<section class="sect"><h2>Films in the series · ${w.episodes.length}</h2><div class="eps">${w.episodes.map(e =>
     { const fig = `${e.image ? `<img src="${rel}${esc(e.image)}" alt="${esc(e.title)}, from ${esc(w.title)}" loading="lazy" width="672" height="266">` : ""}<figcaption><span>${esc(e.title)}</span><span class="mono mute">${esc(e.dur)}</span></figcaption>`;

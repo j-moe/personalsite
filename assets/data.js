@@ -13,6 +13,7 @@ window.SITE = {
   vimeoChannel: "https://vimeo.com/archipelagonetwork",
   url: "https://jacobmoe.net",        // your domain, no trailing slash. Used for links in search results and share cards.
   domain: "jacobmoe.net",
+  audioBase: "https://audio.jacobmoe.net", // Cloudflare R2 bucket on a custom domain; audio entries use src: "r2/<file>.mp3"
   cfAnalytics: "90295cefe0a6434181d61831a5a11a3f", // Cloudflare Web Analytics token (cookieless); "" to turn off              // GitHub Pages serves the site on this domain (writes a CNAME file)
   showInterviews: false,               // interviews are kept in INTERVIEWS below but hidden from the public site
   sameAs: [                            // your profiles elsewhere, so search engines and AI tools can tell they are all you
