@@ -193,6 +193,7 @@ window.WORKS = [
     venues: ["Art Explora Festival, Gate E8, Port of Piraeus — 11 Oct 2025"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/echoes-of-the-aegean-at-the-art-explora-festival/" }, { label: "Art Explora Festival", url: "https://www.artexplora.org/en/festival/performance/echoes-of-the-aegean--gr" }],
     related: ["maritime-trades", "boatbuilding-on-syros", "crafts-of-the-sea"],
+    audio: [{"title":"Echoes of the Aegean, radio part 1","src":"r2/echoes-of-the-aegean/part-1.mp3","note":"Aigaio FM 95.8"},{"title":"Echoes of the Aegean, radio part 2","src":"r2/echoes-of-the-aegean/part-2.mp3","note":"Aigaio FM 95.8"}],
   },
   {
     id: "radio-komi",
@@ -206,7 +207,7 @@ window.WORKS = [
       "Between shows, field recordings of Komi and Tinos played on a loop. The week included sound walks, tributes and a live pop-up event in the village square. The station was based at Komi's Centre of Creative Activities for Children."
     ],
     credits: "Concept and realisation Jacob Moe · Kinono Tinos Art Gathering with the Local Community of Komi, Skalados, Krokos and Perastra and Tinos Municipality · Contributors include Hypercomf (Paola Palavidi, Ioannis Koliopoulos), Christos Fonsos, Alekos Florakis, Maria Denekaria",
-    audio: [{"title":"Markos Vidalis and Mathaios Bousetil","src":"r2/radio-komi/vidalis-bousetil.mp3","note":"1 May 2022"},{"title":"Christos Fonsos","src":"r2/radio-komi/christos-fonsos.mp3","note":"2 May 2022"},{"title":"Myrsini choir","src":"r2/radio-komi/myrsini-choir.mp3","note":"6 May 2022"},{"title":"Fonsos, mixdown","src":"r2/radio-komi/fonsos-mixdown.mp3","note":"7 May 2022"},{"title":"Vidos","src":"r2/radio-komi/vidos.mp3","note":"7 May 2022"},{"title":"Tribute to Petros Panorios","src":"r2/radio-komi/petros-panorios-tribute.mp3"}],
+    audio: [{"title":"Markos Vidalis and Mathaios Bousetil","src":"r2/radio-komi/vidalis-bousetil.mp3","note":"1 May 2022"},{"title":"Myrsini choir","src":"r2/radio-komi/myrsini-choir.mp3","note":"6 May 2022"},{"title":"Christos Fonsos on winemaking and cultivating in the Komi valley","src":"r2/radio-komi/fonsos-mixdown.mp3","note":"7 May 2022"},{"title":"Giorgos Vidos on music-making and village life in Pirgos","src":"r2/radio-komi/vidos.mp3","note":"7 May 2022"},{"title":"Tribute to Petros Panorios","src":"r2/radio-komi/petros-panorios-tribute.mp3"}],
     photos: [
       { src: "img/radio-komi/01-sound-walk.jpg", caption: "Recording a sound walk above Komi, May 2022" },
     ],
