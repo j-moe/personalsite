@@ -570,10 +570,13 @@ window.WORKS = [
     formats: ["text"], role: "Author",
     places: ["Berlin"], platform: "HKW, Whole Life Academy",
     image: "img/desktop-digital-culture.jpg",
-    summary: "A conversation with artist and digital preservationist Dragan Espenschied, opening Proximities: Folded Readings on the Archival (HKW, 2022).",
+    summary: "A conversation with artist and digital preservationist Dragan Espenschied on how to archive the desktop, opening Proximities: Folded Readings on the Archival (HKW, 2022).",
     text: [
       "The opening contribution to Proximities: Folded Readings on the Archival, a publication by Haus der Kulturen der Welt drawing on the research of the Whole Life Academy, an interdisciplinary and collaborative programme on archival positions, infrastructures and materialities.",
-      "Designed as a folded object rather than a bound book, Proximities sets its contributions in close proximity, letting them overlap and fold into one another so that readers can form their own constellations of text, image and concept."
+      "Starting from the question of how one should archive a desktop, the conversation moves from Rhizome's emulation of Cory Arcangel's Bomb Iraq and Vilém Flusser's computer, through artists' desktops as places of expression, to downloading as a gesture of trust and the customised desktop as a form of digital folklore.",
+      "From the conversation:",
+      "JM: So, what are those properties? What makes a desktop a desktop?",
+      "DE: If you look back at the ideas of the designers of the desktop, like the Xerox PARC project, Alan Kay and so forth, they had very specific ideas about what the desktop should accomplish. It gives you the ability to arrange your work in a visual way; depending on how big your screen is and how much you like your windowing system, you can kind of unite things together that are not united by themselves. And you can compare, constantly switch in between views, design your own workflow to a certain extent. […] The desktop has already become something exotic, a target of projection and fantasy. […] I found that the desktop has become a symbol for a place of creation, where the computer people are doing their thing, other than normal folks who use an iPad or something like that. […] I am convinced that technically, and culturally, the desktop has stagnated and is fading away. As a preservationist you have to think about how to make a desktop legible in the future, to someone who has never used one."
     ],
     credits: "Jacob Moe with Dragan Espenschied · In Proximities: Folded Readings on the Archival, ed. Priyanka Basu, Naz Cuguoğlu, Ann Harezlak, Lama El Khatib, Sonja Mattes, Marie Schamboeck and Ting Tsou · Haus der Kulturen der Welt, Berlin 2022 · 16 pp., folded paperback with insert · ISBN 978-3-00-071818-2",
     links: [{ label: "HKW publication page", url: "https://archiv.hkw.de/en/media/publikationen/2022_publikationen/publikation_proximities_folded_readings_on_the_archival.php" }],
