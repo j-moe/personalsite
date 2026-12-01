@@ -975,7 +975,7 @@ window.INTERVIEWS = [
 
 window.ABOUT = {
   bio: [
-    "Jacob Moe is a filmmaker, curator and translator whose work moves between documentary film, radio and the archive, with a focus on island communities.",
+    "Jacob Moe is a filmmaker, researcher and translator whose work moves between documentary film, radio and the archive, with a focus on island communities.",
     "He holds an MFA in Social Documentation from UC Santa Cruz, where his thesis Radio Saracura built a community radio and film project around a buried river in São Paulo. He co-founded and programmed the Syros International Film Festival for ten years, and founded the Greek Film Series (Mostra de Cinema Grego) in São Paulo.",
     "Since 2019 he has led Archipelago Network, directing more than thirty short documentaries on Cycladic maritime trades, boatbuilding and pottery, and curating the touring exhibition Crafts of the Sea. His sound works have been presented at TAVROS, Stegi Radio, Kinono Tinos and the Art Explora Festival.",
     "He translates Modern Greek literature and history into English for Yale University Press, Penguin and Hurst. He is producing Koukitsa, a folk horror feature by Christina Koutsospyrou and Aran Hughes that won the Finos Film Award at Thessaloniki in 2026.",
