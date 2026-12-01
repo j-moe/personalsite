@@ -369,24 +369,25 @@ window.WORKS = [
   },
   {
     id: "mostra-cinema-grego",
-    title: "Mostra de Cinema Grego",
+    title: "Greek Film Series – São Paulo",
     year: "2016–19", sort: 2019.8,
-    formats: ["programme"], role: "Founder and curator", venuesLabel: "Editions",
-    places: ["São Paulo"], platform: "Cinemateca Brasileira, Sesc",
+    formats: ["programme"], role: "Founder and curator", venuesLabel: "Editions", pagesLabel: "From the catalogues",
+    places: ["São Paulo"], platform: "Cinemateca Brasileira, Sesc", image: "img/mostra-cinema-grego.jpg",
     summary: "Four editions of São Paulo's Greek film series, from silent cinema to the Greek weird wave, in partnership with the Greek Film Archive and the Cinemateca Brasileira.",
     text: [
-      "São Paulo's first Greek film series, founded in 2016 as a partnership between the Greek Film Archive and the Cinemateca Brasileira, with the Consulate General of Greece and the Greek Community of São Paulo. Each edition drew a portrait of Greece across nine decades of cinema, set alongside a festival of Greek food, music and dance, and closed with an outdoor screening.",
+      "The Mostra de Cinema Grego was São Paulo's first Greek film series, founded in 2016 as a partnership between the Greek Film Archive and the Cinemateca Brasileira, with the Consulate General of Greece and the Greek Community of São Paulo. Each edition drew a portrait of Greece across nine decades of cinema, set alongside a festival of Greek food, music and dance, and closed with an outdoor screening.",
       "The first edition (October 2016) showed twelve films over ten days, from the silent Astero (Dimitris Gaziadis, 1929) with live piano by Fábio Luz and Nikos Koundouros's The Ogre of Athens to Pantelis Voulgaris's Happy Day, Roviros Manthoulis's Face to Face and Constantine Giannaris's From the Edge of the City. It opened with Tassos Boulmetis presenting Mythopathy in person, and more than 6,000 people attended.",
       "The second (November 2017) ranged from Stelios Tatasopoulos's lost-and-found silent Social Decay (1931) and Tornes and Sfikas's Theraic Dawn to Megara, the documentary of resistance against the junta, Voulgaris's Little England, Evangelia Kranioti's Exotica, Erotica, Etc., Eva Stefani's Bathers and Maria Kourkouta and Niki Giannari's Spectres Are Haunting Europe, filmed at Idomeni. The third (November 2018) set Jules Dassin's Never on Sunday, Gregg Tallas's The Barefoot Battalion, Alexis Damianos's Until the Ship Sails and Tonia Marketaki's The Price of Love beside Yorgos Lanthimos's Kinetta, Panos Koutras's Xenia and Argyris Papadimitropoulos's Suntan.",
       "The fourth edition (November 2019) moved across two venues, CineSesc and the Cinemateca, with a focus on eleven women directors working in Greek cinema today, among them Athina Rachel Tsangari, Elina Psikou and Sofia Exarchou, and two programmes of short films selected by Geli Mademli. Nikos Perakis came to São Paulo to present his cult comedies Loafing and Camouflage and Sirens in the Aegean, alongside Lanthimos's The Killing of a Sacred Deer, Michael Cacoyannis's The Trojan Women and Theo Angelopoulos's The Beekeeper."
     ],
-    credits: "Founded, programmed and organised by Jacob Moe · In partnership with the Greek Film Archive and the Cinemateca Brasileira · Under the auspices of the Consulate General of Greece in São Paulo · With the Greek Community of São Paulo",
+    credits: "Founded, programmed and organised by Jacob Moe · Catalogues: I–III Mostra de Cinema Grego, 2016–18 · In partnership with the Greek Film Archive and the Cinemateca Brasileira · Under the auspices of the Consulate General of Greece in São Paulo · With the Greek Community of São Paulo",
     venues: [
       "I Mostra · Cinemateca Brasileira — 6–16 Oct 2016 · 12 films",
       "II Mostra · Cinemateca Brasileira — 2–12 Nov 2017 · 12 films",
       "III Mostra · Cinemateca Brasileira — 1–11 Nov 2018 · 11 films",
       "IV Mostra · CineSesc and Cinemateca Brasileira — 7–17 Nov 2019 · focus on women directors, guest Nikos Perakis",
     ],
+    pages: ["scans/mostra-01.jpg","scans/mostra-02.jpg","scans/mostra-03.jpg","scans/mostra-04.jpg","scans/mostra-05.jpg","scans/mostra-06.jpg","scans/mostra-07.jpg","scans/mostra-08.jpg","scans/mostra-09.jpg"],
     links: [{ label: "Sesc: IV Mostra", url: "https://portal.sescsp.org.br/online/artigo/compartilhar/13757_IV+MOSTRA+DE+CINEMA+GREGO" }],
     related: ["city-symphonies"],
   },
@@ -738,7 +739,7 @@ window.INTERVIEWS = [
 window.ABOUT = {
   bio: [
     "Jacob Moe is a filmmaker, curator and translator whose work moves between documentary film, radio and the archive, with a focus on island communities.",
-    "He holds an MFA in Social Documentation from UC Santa Cruz, where his thesis Radio Saracura built a community radio and film project around a buried river in São Paulo. He co-founded and programmed the Syros International Film Festival for ten years, and founded the Mostra de Cinema Grego in São Paulo.",
+    "He holds an MFA in Social Documentation from UC Santa Cruz, where his thesis Radio Saracura built a community radio and film project around a buried river in São Paulo. He co-founded and programmed the Syros International Film Festival for ten years, and founded the Greek Film Series (Mostra de Cinema Grego) in São Paulo.",
     "Since 2019 he has led Archipelago Network, directing more than thirty short documentaries on Cycladic maritime trades, boatbuilding and pottery, and curating the touring exhibition Crafts of the Sea. His sound works have been presented at TAVROS, Stegi Radio, Kinono Tinos and the Art Explora Festival.",
     "He translates Modern Greek literature and history into English for Yale University Press, Penguin and Hurst. He is producing Koukitsa, a folk horror feature by Christina Koutsospyrou and Aran Hughes that won the Finos Film Award at Thessaloniki in 2026.",
   ],
@@ -749,7 +750,7 @@ window.ABOUT = {
       ["2020–23", "Radio producer, Stegi Radio, Onassis Foundation"],
       ["2019–22", "Co-convener, Whole Life Academy, Haus der Kulturen der Welt, Berlin"],
       ["2013–23", "Co-founder and artistic director, Syros International Film Festival"],
-      ["2016–19", "Founder and curator, Mostra de Cinema Grego, São Paulo"],
+      ["2016–19", "Founder and curator, Greek Film Series (Mostra de Cinema Grego), São Paulo"],
     ]},
     { head: "Education", items: [
       ["2017–19", "MFA Social Documentation, University of California, Santa Cruz"],

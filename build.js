@@ -224,7 +224,7 @@ function workPage(w) {
   const eps = w.episodes ? `<section class="sect"><h2>Films in the series · ${w.episodes.length}</h2><div class="eps">${w.episodes.map(e =>
     `<figure>${e.image ? `<img src="${rel}${esc(e.image)}" alt="${esc(e.title)}, from ${esc(w.title)}" loading="lazy" width="672" height="266">` : ""}<figcaption><span>${esc(e.title)}</span><span class="mono mute">${esc(e.dur)}</span></figcaption></figure>`).join("")}</div>
     <p class="mono mute" style="margin-top:14px"><a href="${esc(SITE.vimeoChannel)}" rel="noopener">Watch the series on Vimeo ↗</a></p></section>` : "";
-  const reader = (w.pages && w.pages.length) || w.pdf ? `<section class="sect"><h2>Read</h2>
+  const reader = (w.pages && w.pages.length) || w.pdf ? `<section class="sect"><h2>${esc(w.pagesLabel || "Read")}</h2>
     <div class="reader" tabindex="0" aria-label="Page viewer, use the arrow keys to turn pages" data-pages='${esc(JSON.stringify((w.pages || []).map(p => rel + p)))}'${w.pdf ? ` data-pdf="${rel}${esc(w.pdf)}"` : ""} data-title="${esc(w.title)}">
       <div class="spread">${w.pages ? `<img src="${rel}${esc(w.pages[0])}" alt="${esc(w.title)}, page 1">` : ""}</div>
       <div class="rbar mono"><button type="button" class="rprev" aria-label="Previous pages">←</button><span class="rpos"></span><button type="button" class="rnext" aria-label="Next pages">→</button><button type="button" class="rfull">Enlarge</button></div>
