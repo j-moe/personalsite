@@ -105,7 +105,7 @@ function personLD() {
   return {
     ...person,
     description: ABOUT.bio.join(" "),
-    jobTitle: ["Filmmaker", "Curator", "Translator"],
+    jobTitle: ["Filmmaker", "Researcher", "Translator"],
     knowsLanguage: ["en", "el", "it", "pt", "fr", "es"],
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "University of California, Santa Cruz" },
@@ -226,7 +226,7 @@ ${sorted.map(w => rowHTML(w, rel)).join("\n")}
     personLD(),
     { "@type": "ItemList", name: "Works", itemListElement: sorted.map((w, i) => ({ "@type": "ListItem", position: i + 1, url: abs(workPath(w.id)), name: w.title })) },
   ] };
-  return layout({ rel, path: "", section: "index", title: `${SITE.name} · Filmmaker, curator and translator`, description: clip(ABOUT.bio.slice(0, 2).join(" ")), body, jsonld });
+  return layout({ rel, path: "", section: "index", title: `${SITE.name} · Filmmaker, researcher and translator`, description: clip(ABOUT.bio.slice(0, 2).join(" ")), body, jsonld });
 }
 
 function workPage(w) {

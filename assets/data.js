@@ -8,7 +8,7 @@
 
 window.SITE = {
   name: "Jacob Moe",
-  tagline: "Filmmaker, curator and translator working with film, sound and archives in the Aegean.",
+  tagline: "Filmmaker, researcher and translator working with film, sound and archives in the Aegean & beyond.",
   email: "jacobtmoe@icloud.com",
   vimeoChannel: "https://vimeo.com/archipelagonetwork",
   url: "https://jacobmoe.net",        // your domain, no trailing slash. Used for links in search results and share cards.
@@ -981,9 +981,8 @@ window.ABOUT = {
     "He translates Modern Greek literature and history into English for Yale University Press, Penguin and Hurst. He is producing Koukitsa, a folk horror feature by Christina Koutsospyrou and Aran Hughes that won the Finos Film Award at Thessaloniki in 2026.",
   ],
   cv: [
-    { head: "Positions", items: [
+    { head: "Experience", items: [
       ["2019–", "Founder and director, Archipelago Network, Cyclades"],
-      ["2025", "Fellow, Research Centre for the Humanities, Athens"],
       ["2020–23", "Radio producer, Stegi Radio, Onassis Foundation"],
       ["2019–22", "Co-convener, Whole Life Academy, Haus der Kulturen der Welt, Berlin"],
       ["2013–23", "Co-founder and artistic director, Syros International Film Festival"],
