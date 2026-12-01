@@ -582,7 +582,26 @@ window.WORKS = [
     links: [{ label: "HKW publication page", url: "https://archiv.hkw.de/en/media/publikationen/2022_publikationen/publikation_proximities_folded_readings_on_the_archival.php" }],
     related: ["archive-and-its-double", "desktop-shortcuts"],
   },
-  { id: "archive-and-its-double", title: "The Archive and its Double", year: "2022", sort: 2022.45, formats: ["text"], role: "Co-author", places: ["Berlin"], platform: "Whole Life Academy, HKW", image: "img/archive-and-its-double.jpg", summary: "With Geli Mademli and Marie Schamboeck.", links: [{ label: "Read", url: "https://wholelife.hkw.de/the-archive-and-its-double/" }] },
+  {
+    id: "archive-and-its-double",
+    title: "The Archive and Its Double",
+    year: "2021", sort: 2021.75,
+    formats: ["text"], role: "Co-author",
+    places: ["Berlin", "São Paulo"], platform: "The Whole Life Academy, HKW",
+    image: "img/archive-and-its-double.jpg",
+    summary: "An essay on Vilém Flusser's mirrored archives in Berlin, Cologne and São Paulo, with a speculative glossary, written with Geli Mademli and Marie Schamboeck.",
+    text: [
+      "Vilém Flusser's papers exist three times over: originals in Cologne and Berlin, and an entirely digital “mirror” collection in São Paulo. Following a visit to the Vilém Flusser Archive in Berlin, the essay reads this dispersed archive through the logic of the double, asking what a digital twin is, how such copies might be read as images or symbols, and how a mirrored archive becomes a distributed memorial.",
+      "It closes with a speculative glossary, Imageism, Surfile and Techno-imagined Communities, which borrows and bends Flusser's own concepts as a way of unlearning canonical ideas of the archive. Published as part of the Whole Life Academy workshop Desktop Shortcuts.",
+      "From the essay:",
+      "“Still it seems to be far less fruitful to investigate ‘originals’ than to construe the locations that host and archive Flusser’s work in one form or another, establishing a kind of distributed memorial that provides global access whilst researching locally in parallel. Additionally, the ‘mirror’ collection in São Paulo introduces a certain terminological allure.",
+      "A mirror cannot but react.",
+      "Whatever is newly digitized in Berlin will be transmitted to São Paulo as well, and findings are planned to be shared. A dialogue that brings us back to the table, our desktop, where we gather, exchange, reflect, mirror, and learn from each other.”"
+    ],
+    credits: "Geli Mademli, Jacob Moe and Marie Schamboeck · The Whole Life: An Archive Project, Haus der Kulturen der Welt, 1 October 2021 · Photos of the Vilém Flusser Archive, Berlin: Laura Fiorio",
+    links: [{ label: "Read on The Whole Life", url: "https://wholelife.hkw.de/the-archive-and-its-double/" }],
+    related: ["desktop-shortcuts", "desktop-digital-culture"],
+  },
   {
     id: "redefining-documentary",
     title: "Redefining a Documentary Practice",
