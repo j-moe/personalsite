@@ -68,9 +68,8 @@ window.WORKS = [
       "Athens City Museum — screening and discussion, 9 May 2025",
       "Art Work Gallery / Setouchi Triennale, Tokyo — “Aegean Heritage in Transition”, Nov 2024",
     ],
-    links: [
+    links: [{ label: "Watch the series on Vimeo (11 films)", url: "https://vimeo.com/showcase/10956899" }, 
       { label: "Virtual exhibition", url: "https://maritimetrades.archipelagonetwork.org/" },
-      { label: "Archipelago Network on Vimeo", url: "https://vimeo.com/archipelagonetwork" },
     ],
   },
   {
@@ -107,9 +106,8 @@ window.WORKS = [
       "Soil Horizon exhibition, Sifnos — June 2024",
       "Premiere screenings, Sifnos — 2023",
     ],
-    links: [
+    links: [{ label: "Watch the series on Vimeo (13 films)", url: "https://vimeo.com/showcase/10792998" }, 
       { label: "Europeana story", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" },
-      { label: "Archipelago Network on Vimeo", url: "https://vimeo.com/archipelagonetwork" },
     ],
   },
   {
@@ -139,7 +137,7 @@ window.WORKS = [
       "Documenting Heritage Festival, Syros — May 2023",
       "Syros International Film Festival — 2022",
     ],
-    links: [{ label: "Archipelago Network on Vimeo", url: "https://vimeo.com/archipelagonetwork" }],
+    links: [{ label: "Watch the series on Vimeo (7 films)", url: "https://vimeo.com/showcase/10793010" }],
   },
   {
     id: "saracura",
