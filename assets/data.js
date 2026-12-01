@@ -667,8 +667,21 @@ window.WORKS = [
     formats: ["research"], role: "Producer",
     places: ["Syros", "Berlin"], platform: "Archipelago Network", image: "img/anthemis.jpg",
     summary: "A digital herbarium for Syros, with Hypercomf.",
-    text: ["A digital herbarium of plant life on Syros. Photo-quadrats record plant communities at seven sites tied to the island's human and plant histories, each entry linked to weather data, species information and audiovisual archives. A field toolkit in a hiking backpack, with a data station built on Syros, lets others add to it."],
-    credits: "Concept and realisation Hypercomf and Archipelago Network · Production Jacob Moe and Eleanna Papathanasiadi",
+    text: [
+      "A digital herbarium of plant life on Syros. Photo-quadrats record plant communities at seven sites tied to the island's human and plant histories: Aerolithos, Ferekydis's Cave, Kyperousa, Amerikanou, Panavlies, Pagos and the old Lazaretto. Each entry is linked to weather data, species information and audiovisual archives.",
+      "Every photo is tagged with its geolocation and the conditions at the moment it was taken, so a site can be found again and compared across seasons; walkers are asked to record at least nine quadrats per location. The online platform pairs each quadrat with species notes from a resident scientific team, the botanist Nikos Kailis and the ecologist and forester Konstantinos Katagas, and with local sayings and stories about the plants.",
+      "The field toolkit fits in a waterproof backpack: a collapsible four-part quadrat frame, an action camera, a notebook for a hike diary and a data hub with sensors for position, air pressure, temperature, humidity and soil moisture, read through a phone. The hub was built by Kudzu Technologies, in a case designed by Adamantia Alexopoulou and printed at the University of the Aegean's Department of Products and Systems Design Engineering on Syros. Anyone can borrow it, or add plant portraits, notes, recordings and stories to the archive."
+    ],
+    credits: "Concept and realisation Hypercomf and Archipelago Network · Production Jacob Moe and Eleanna Papathanasiadi · Species identification Nikos Kailis and Konstantinos Katagas · Data hub Kudzu Technologies; case design Adamantia Alexopoulou, University of the Aegean",
+    photos: [
+      { src: "img/anthemis/01-kyperousa-terraces.jpg", caption: "Terraces at Kyperousa, one of the seven sites" },
+      { src: "img/anthemis/02-field-walk.jpg", caption: "Walking a site with the field toolkit" },
+      { src: "img/anthemis/03-field-map.jpg", caption: "Planning a field walk on a map of Syros" },
+      { src: "img/anthemis/04-quadrat.jpg", caption: "A photo-quadrat over an inscription at the Lazaretto" },
+      { src: "img/anthemis/05-flowers.jpg", caption: "Anthemis rigida in flower" },
+      { src: "img/anthemis/06-quadrat-page.jpg", caption: "Nine quadrats from the Lazaretto" },
+      { src: "img/anthemis/07-website.jpg", caption: "A quadrat entry on the online herbarium, Kyperousa, October 2021" },
+    ],
     venues: [
       "Educational Seminar in Digital Tools for Culture, Syros — May 2022",
       "“Anthemis: Methods, Process”, Whole Life Academy, HKW Berlin — 26 Mar 2022",
