@@ -583,7 +583,23 @@ window.WORKS = [
     related: ["archive-and-its-double", "desktop-shortcuts"],
   },
   { id: "archive-and-its-double", title: "The Archive and its Double", year: "2022", sort: 2022.45, formats: ["text"], role: "Co-author", places: ["Berlin"], platform: "Whole Life Academy, HKW", image: "img/archive-and-its-double.jpg", summary: "With Geli Mademli and Marie Schamboeck.", links: [{ label: "Read", url: "https://wholelife.hkw.de/the-archive-and-its-double/" }] },
-  { id: "redefining-documentary", title: "Redefining a Documentary Practice", year: "2020", sort: 2020.5, formats: ["text"], role: "Author", places: [], platform: "Artworks", summary: "Artworks fellows blog." },
+  {
+    id: "redefining-documentary",
+    title: "Redefining a Documentary Practice",
+    year: "2020", sort: 2020.5,
+    formats: ["text"], role: "Author",
+    places: ["Athens"], platform: "ARTWORKS",
+    image: "img/redefining-documentary.jpg",
+    summary: "An essay on casting, copying and restaging in the work of three ARTWORKS fellows: Anastasia Douka, Stella Dimitrakopoulou and Orestis Mavroudis.",
+    text: [
+      "Written as an ARTWORKS mentor for the 2nd SNF Artist Fellowship Program, the essay starts from John Grierson's 1926 review of Robert Flaherty's Moana, often cited as the first use of the word “documentary”, and follows the term's contested claim to the real beyond cinema: into Anastasia Douka's paper casts of Athenian monuments, Stella Dimitrakopoulou's copied choreography in Frauen danst Frauen, and Orestis Mavroudis's invented anniversary for a vanished monolith in the Italian Alps.",
+      "From the essay:",
+      "“On February 8, 1926, filmmaker John Grierson reviewed Robert J. Flaherty’s Moana, an early docufiction film shot on the Samoan island of Savai’i, in the New York Sun. ‘Being a visual account of events in the daily life of a Polynesian youth and his family, [the film] has documentary value,’ he declared. This phrase is often cited as the first usage of the term ‘documentary’ in relation to a filmic work, and has since then been most closely associated with the medium of film. But the ambiguities surrounding this term — its claim to reality, its license for the ‘creative treatment of actuality,’ in Grierson’s words — resonate far beyond the realm of cinema to a range of mediums and techniques.",
+      "[…] Through their inherent frictions, these practices of casting, copying and restaging point towards a form of documentary practice premised on mediation and complexity. In the movement from sculpture to sculpture, from gesture to moving image, from memory to event, actuality is molded, improvised and renegotiated. Far from the traditional concerns of documentary film, these artists nonetheless assert and expand the field’s contested claim to the real.”"
+    ],
+    credits: "Jacob Moe · ARTWORKS Readings, 2 September 2020 · Image: Stella Dimitrakopoulou, stills from Frauen danst Frauen and Rosas danst Rosas, courtesy of the artist",
+    links: [{ label: "Read on ARTWORKS", url: "https://art-works.gr/readings/anastasia-douka-stella-dimitrakopoulou-orestis-mavroudis-redefining-a-documentary-practice/" }],
+  },
 
   /* ---------------- TRANSLATIONS ---------------- */
   { id: "tr-dertilis", title: "George B. Dertilis, At the Crossroads of Six Empires", year: "2027", sort: 2027, formats: ["translation"], role: "Translator", places: [], platform: "Hurst", summary: "A history of modern and contemporary Greece, 1750–2020. Forthcoming." },
