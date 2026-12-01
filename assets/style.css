@@ -348,3 +348,10 @@ main { flex: 1; padding: 0 var(--gut) 64px; outline: none; }
   .masthead .name { font-size: 15px; }
   .masthead nav { gap: 11px; font-size: 13.5px; }
 }
+
+/* photo grid */
+.photos { columns: 2 260px; column-gap: 14px; }
+.photos figure { break-inside: avoid; margin: 0 0 18px; }
+.photos img { width: 100%; height: auto; display: block; background: var(--wash); }
+.photos a:hover img { opacity: .88; }
+.photos figcaption { font-size: var(--s-1); margin-top: 6px; }

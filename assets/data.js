@@ -277,6 +277,7 @@ window.WORKS = [
     year: "2018–19", sort: 2019.4,
     formats: ["sound", "research"], role: "Co-founder and presenter",
     places: ["São Paulo"], platform: "Goethe-Institut São Paulo (Goethe na Vila) · Prince Claus Fund",
+    image: "img/radio-saracura.jpg",
     summary: "Community FM and web radio around a buried river in Bixiga: 77 programmes across two cycles, 2018–19.",
     text: [
       "A community radio station and audiovisual archive in Bixiga, central São Paulo, co-founded with Augusto Aneas and made with the neighbourhood’s residents, collectives and organisations. Its programming takes its cue from the Saracura, a river now buried under Avenida 9 de Julho, and from the Indigenous, Afro-Brazilian and ecological memory of the streets above it. Broadcasts went out on FM from a mobile radio cart and live on the web: conversations, radio documentaries, field recordings and workshops.",
@@ -288,6 +289,15 @@ window.WORKS = [
     venues: [
       "Cycle II, “Novas Ecologias” — Casa 8, Vila Itororó and across Bixiga, 17 Aug – 21 Sep 2019 · 41 recordings",
       "Cycle I — Goethe na Vila, Casa 8, Vila Itororó, from Sep 2018 · 36 programmes",
+    ],
+    photos: [
+      { src: "img/radio-saracura/01-territorios-negros.jpg", caption: "First FM transmission, on the Territórios Negros walk for the Jornada do Patrimônio, 2018" },
+      { src: "img/radio-saracura/02-arena-bela-vista.jpg", caption: "Live from the Arena Bela Vista, under the Viaduto Júlio de Mesquita" },
+      { src: "img/radio-saracura/03-teatro-oficina.jpg", caption: "The radio cart at the Teatro Oficina" },
+      { src: "img/radio-saracura/04-on-air.jpg", caption: "On air from the cart, Expedição Salve Saracura, 17 Aug 2019" },
+      { src: "img/radio-saracura/05-capoeira.jpg", caption: "Roda de capoeira at the Casa Mestre Ananias" },
+      { src: "img/radio-saracura/06-herbs.jpg", caption: "A conversation on medicinal plants" },
+      { src: "img/radio-saracura/07-studio.jpg", caption: "The studio in Casa 8, Vila Itororó" },
     ],
     venuesLabel: "Cycles",
     links: [{ label: "saracura.net", url: "http://saracura.net/" }],

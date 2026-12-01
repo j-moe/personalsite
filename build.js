@@ -230,6 +230,8 @@ function workPage(w) {
       <div class="spread">${w.pages ? `<img src="${rel}${esc(w.pages[0])}" alt="${esc(w.title)}, page 1">` : ""}</div>
       <div class="rbar mono"><button type="button" class="rprev" aria-label="Previous pages">←</button><span class="rpos"></span><button type="button" class="rnext" aria-label="Next pages">→</button><button type="button" class="rfull">Enlarge</button></div>
     </div>${w.pdf ? `<p class="mono mute"><a href="${rel}${esc(w.pdf)}">Download PDF</a></p>` : ""}</section>` : "";
+  const photos = w.photos && w.photos.length ? `<section class="sect"><h2>${esc(w.photosLabel || "Photos")}</h2><div class="photos">${w.photos.map(p =>
+    `<figure><a href="${rel}${esc(p.src)}" target="_blank" rel="noopener"><img src="${rel}${esc(p.src)}" alt="${esc(p.caption || w.title)}" loading="lazy"></a>${p.caption ? `<figcaption class="mono mute">${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
   const venues = w.venues ? `<section class="sect"><h2>${esc(w.venuesLabel || "Presented")}</h2><ul class="list">${w.venues.map(v => `<li>${esc(v)}</li>`).join("")}</ul></section>` : "";
   const links = w.links ? `<section class="sect"><h2>Links</h2><ul class="list">${w.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a></li>`).join("")}</ul></section>` : "";
   const rel2 = w.related ? `<section class="sect"><h2>${w.id === "archipelago-network" ? "Works and projects" : "Related"}</h2><ul class="list">${w.related.filter(r => byId[r]).map(r => { const x = byId[r]; return `<li class="rl"${x.image ? ` data-img="${rel}${esc(x.image)}"` : ""} data-kicker="${esc(formats(x) + " · " + x.year)}" data-title="${esc(x.title)}" data-k="${x.formats[0]}"><span class="mks">${marks(x)}</span><a href="${pageHref(rel, workPath(r))}">${esc(x.title)}</a> <span class="mono mute">${esc(x.year)} · ${esc(x.role)}</span></li>`; }).join("")}</ul></section>` : "";
@@ -250,7 +252,7 @@ function workPage(w) {
     ${hero}${listen}
     ${text ? `<div class="prose">${text}</div>` : ""}
     ${w.credits ? `<p class="credits">${esc(w.credits)}</p>` : ""}
-    ${reader}${eps}${venues}${links}${rel2}
+    ${reader}${eps}${photos}${venues}${links}${rel2}
     <p class="endnext mono"><a href="${pageHref(rel, workPath(next.id))}">Next: ${esc(next.title)} →</a></p>
   </div>
 </article>`;
