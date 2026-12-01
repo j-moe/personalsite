@@ -307,12 +307,17 @@ window.WORKS = [
     id: "touching-bass",
     title: "Touching Bass",
     year: "2012–13", sort: 2012.9,
-    formats: ["sound"], role: "Host",
-    places: ["Los Angeles"], platform: "KSPC",
-    summary: "A weekly radio show on Pomona College's station.",
-    text: ["A weekly radio show on KSPC, the Pomona College radio station in Claremont, California."],
-    credits: "Hosted by Jacob Moe",
-    venues: ["KSPC, Claremont — 2012–13, weekly"],
+    formats: ["sound"], role: "Host; Director of World Music",
+    places: ["Los Angeles"], platform: "KSPC 88.7 FM, Pomona College",
+    image: "img/touching-bass.jpg",
+    summary: "A weekly show on KSPC 88.7 FM, the Pomona College station, where I was also Director of World Music.",
+    text: [
+      "A weekly radio show on KSPC 88.7 FM, the Pomona College station in Claremont, California, broadcasting to the eastern Los Angeles basin. In 2012–13 I was also the station's Director of World Music.",
+      "KSPC first signed on in February 1956 as a 10-watt student station. It grew out of an AM carrier-current station that the FCC had shut down because its unlicensed signal was too strong. It moved to 88.7 in 1963, adopted an alternative format in 1981, and has broadcast around the clock ever since. It is non-commercial, student-run, and committed to music and talk that are hard to find elsewhere on Los Angeles radio. In 2012 the station moved its antenna and transmitter off campus, gaining about a thousand feet of height."
+    ],
+    credits: "Hosted by Jacob Moe · KSPC 88.7 FM, Claremont · Director of World Music, 2012–13",
+    venues: ["KSPC 88.7 FM, Claremont — 2012–13, weekly"],
+    links: [{ label: "KSPC", url: "https://kspc.org/" }],
   },
 
   /* ---------------- EXHIBITIONS ---------------- */
@@ -770,6 +775,7 @@ window.ABOUT = {
       ["2019–22", "Co-convener, Whole Life Academy, Haus der Kulturen der Welt, Berlin"],
       ["2013–23", "Co-founder and artistic director, Syros International Film Festival"],
       ["2016–19", "Founder and curator, Greek Film Series (Mostra de Cinema Grego), São Paulo"],
+      ["2012–13", "Director of World Music, KSPC 88.7 FM, Pomona College"],
     ]},
     { head: "Education", items: [
       ["2017–19", "MFA Social Documentation, University of California, Santa Cruz"],
