@@ -375,8 +375,12 @@ window.WORKS = [
     formats: ["exhibition"], role: "Co-curator",
     places: ["Amorgos", "Athens", "Paros"], platform: "Archipelago Network", image: "img/crafts-of-the-sea.jpg",
     summary: "A touring exhibition of film, photography and archives on maritime trades.",
-    text: ["A touring multimedia exhibition built from the Maritime Trades of the Cyclades research: video portraits, photographs and archival material on boatbuilding, fishing and seafaring, shown on Amorgos and Paros, where much of the material was gathered, and at the Goethe-Institut in Athens, with guided tours and open-air screenings."],
-    credits: "Co-curated by Jacob Moe and Maurizio Borriello · Archipelago Network · With the Professional Fishing Association of Amorgos, Goethe-Institut Athen, Municipality of Paros and the 2024 Kapetaneika regatta · Supported by the Costas M. Lemos Foundation",
+    text: [
+      "A touring multimedia exhibition built from the Maritime Trades of the Cyclades research: video portraits, photographs, sound and archival material on present-day boatbuilding, fishing and seafaring communities on five islands, and on what links them in trade, craft and culture. It favours the knowledge of working people over monuments, gathered and kept by the communities themselves.",
+      "On Amorgos, at the Katapola Nautical and Cultural Center, it opened with the island's annual Fishers' Feast and looked at its four fishing harbours, Aegiali, Katapola, Agia Anna and Kalotaritissa, through my photographic archival installations and documentary photographs by Maurizio Borriello, with a screening of fishing and boatbuilding films with the Amorgos Cinema Club in Vroutsi.",
+      "At the Goethe-Institut Athen, its first Athens presentation, the show brought together objects, landscapes, boats and portraits from the Tarsanas boatyard on Syros, Ai Giannis bay on Paros, the Armeni boatyard on Santorini and the fishing ports of Amorgos and Koufonisia, with material from the Othon Kaparis Collection of the Historical Folklore Museum of Naoussa and private collections, and two evenings of archival, ethnographic and narrative short films. It closed at the Naoussa Cultural Center on Paros."
+    ],
+    credits: "Co-curated by Jacob Moe and Maurizio Borriello · Archipelago Network · With the Professional Fishing Association of Amorgos, Goethe-Institut Athen and the Municipality of Paros · Supported by the Costas M. Lemos Foundation and Archipelago Network's benefactors' circle",
     photos: [
       { src: "img/crafts-of-the-sea/01-am038.jpg", caption: "Amorgos: the Katapola Nautical and Cultural Center, June 2024" },
       { src: "img/crafts-of-the-sea/02-am061.jpg", caption: "Amorgos: visitors in the exhibition" },
@@ -408,10 +412,11 @@ window.WORKS = [
     places: ["Syros", "Athens"], platform: "Archipelago Network, Providenza, Cherimus",
     summary: "Residencies on Syros, Corsica and Sardinia, closing with an exhibition in Athens.",
     text: [
-      "A Creative Europe project by three island organisations: Archipelago Network (Syros), Providenza (Corsica) and Cherimus (Sardinia). Nine artists spent five weeks in residence across the three islands, making new work on environmental change, island landscapes, myth and Mediterranean music, with public workshops on Syros in each chapter.",
-      "The project closed with an exhibition of the artists' work at the Goethe-Institut Athen and a publication."
+      "A Creative Europe project by three island organisations: Archipelago Network (Syros), Providenza (Corsica) and Cherimus (Sardinia). Between September 2023 and the end of 2024, nine artists spent five weeks in residence across the three islands in three chapters, each with a visit to Syros and public workshops there.",
+      "Chapter one, Untraced Passages (Sep 2023, curated on Syros by Eva Vaslamatzi), took on the environmental crisis through time-based media: Marianne Fahmy on water structures past and present, Latent Community on repurposing military sonic and imaging technologies for ecological care, and Elke Marhofer on traditional ecological knowledge, from Corsican chestnuts to Syros's dry-stone terraces. Chapter two, Woven by the Currents (May 2024), linked landscapes, stories and traditions: Dania Shihab's field-recording composition on displacement and island music, Amalia Vargas's sculptures from objects found on the shore, and Sarah-Anaïs Desbenoit's video on local myths about women. Chapter three, …and so we'll end up singing (Sep 2024), turned to Mediterranean music and time, with Maya Aghniadis (Flugen), Lukas De Clerck's reconstructed aulos reeds and Roberto Casti's song to be completed later by island participants.",
+      "The project closed with an exhibition at the Goethe-Institut Athen, which Eva Vaslamatzi and I directed, of documentary and fictional work in analogue and digital media by six of the artists, and with a publication."
     ],
-    credits: "Exhibition artistic direction Jacob Moe and Eva Vaslamatzi · Artists include Marianne Fahmy, Latent Community, Elke Marhofer, Sarah-Anaïs Desbenoit, Dania Shihab, Amalia Vargas, Maya Aghniadis, Roberto Casti, Lukas De Clerck · Co-funded by the European Union, with the Goethe-Institut Athen and the J.F. Costopoulos Foundation",
+    credits: "Exhibition artistic direction Jacob Moe and Eva Vaslamatzi · Artists: Marianne Fahmy, Latent Community (Sotiris Tsiganos, Ionian Bisai), Elke Marhofer, Dania Shihab, Amalia Vargas, Sarah-Anaïs Desbenoit, Maya Aghniadis, Lukas De Clerck, Roberto Casti · Exhibition photos: Vangelis Patsialos · With FRAC Corse, Museo Nivola, SIFF and the municipalities of Bastia, Perdaxius and Syros-Ermoupoli · Co-funded by the European Union (Creative Europe), with the Goethe-Institut Athen and the J.F. Costopoulos Foundation",
     venues: [
       "Exhibition, Goethe-Institut Athen — 10 Oct – 23 Nov 2024",
       "Residency chapters and public workshops, Syros — Sep 2023, May 2024, Sep 2024",
@@ -427,6 +432,7 @@ window.WORKS = [
       { src: "img/communities-between-islands/07-video-installation.jpg", caption: "Video installation in the exhibition. Photo: Vangelis Patsialos" },
     ],
     links: [{ label: "Project page", url: "https://archipelagonetwork.org/project/communities-between-islands/" }],
+    image: "img/communities-between-islands.jpg",
   },
 
   /* ---------------- PROGRAMMES ---------------- */
@@ -530,10 +536,15 @@ window.WORKS = [
     formats: ["programme"], role: "Co-presenter",
     places: ["Syros", "Naxos", "Amorgos", "Delos"], platform: "Archipelago Network",
     summary: "Home movies from sixty years of island life, shown at the island's radio station.",
-    text: ["Amateur films and home movies from the Of the Anonymous and Aigaio Radio & TV archives: a view from below of sixty years on Syros, Naxos, Amorgos and Delos."],
-    credits: "Co-presented by Jacob Moe",
+    text: [
+      "What if the story of the Cyclades was told from the bottom up? A screening of amateur films and home movies from the Of the Anonymous archive and the Aigaio Radio & TV collection, offering a view from below of sixty years on Syros, Naxos, Amorgos and Delos.",
+      "The screening, held at the Aigaio FM municipal radio station across from the Markos Vamvakaris Museum in Ano Syros, followed on from APEX 2024, when NYU's MIAP faculty and students worked with Archipelago Network to catalogue and preserve both collections. It was introduced by Juana Suárez of NYU MIAP, with Nikos Mitrogiannopoulos of Of the Anonymous and the amateur-film scholars Karianne Fiorini and Gianmarco Torri, and followed by a discussion of amateur filmmaking and of documenting everyday life from residents' own point of view."
+    ],
+    credits: "Archipelago Network with Aigaio Radio & TV, Of the Anonymous and NYU Moving Image Archiving and Preservation · Supported by Culture Moves Europe",
     venues: ["Aigaio FM municipal radio station, Ano Syros — 26 Apr 2025"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/amateur-films-from-the-cyclades-screening-and-discussion-in-ano-syros/" }],
+    related: ["apex-2024"],
+    image: "img/amateur-films-cyclades.jpg",
   },
 
   /* ---------------- PRODUCTION ---------------- */
@@ -562,10 +573,15 @@ window.WORKS = [
     formats: ["production"], role: "Associate producer",
     places: ["Berlin", "Cairo", "Syros"], platform: "", image: "img/borrowing-a-family-album.jpg",
     summary: "Video installation by Tamer El Said. Berlinale Forum Expanded.",
-    text: ["A video installation by Tamer El Said that asks whether we can find stories about ourselves in memories belonging to people we never met."],
-    credits: "Directed by Tamer El Said · Associate producer Jacob Moe",
+    text: [
+      "A video installation by Tamer El Said that asks whether we can find stories about ourselves in memories belonging to people we never met.",
+      "El Said starts from a childhood memory of his sister Eman, who vanished from his family's life, and from his doubt that the memory is true. He then turns to the Rigopoulos family collection: amateur footage shot mostly by Georgios Rigopoulos in Athens and the Cyclades between 1966 and 1968, held by the Historical Archive of Syros. Could images of places he never saw help him recover what he lost?",
+      "A 25-minute black-and-white work without dialogue, it premiered in the Berlinale Forum Expanded exhibition in 2023."
+    ],
+    credits: "Directed, edited and produced by Tamer El Said · Cinematography Georgios Rigopoulos (archival) · Sound design Youssra El Hawary · Associate producer Jacob Moe · Line producer Mikaela Popovic · Research Hanin Tarek, Hana Al Bayaty · Egypt, 2023, 25 min",
     venues: ["Berlinale Forum Expanded — Feb 2023"],
     links: [{ label: "Berlinale", url: "https://www.berlinale.de/en/2023/programme/202315170.html" }],
+    related: ["siff","amateur-films-cyclades"],
   },
   {
     id: "stonethrowers",
@@ -574,8 +590,12 @@ window.WORKS = [
     formats: ["production"], role: "Commissioner",
     places: ["Serifos"], platform: "Archipelago Network", image: "img/stonethrowers.jpg",
     summary: "Essay film by Sofia Dona on women in the 1916 Serifos miners' strike.",
-    text: ["A multimedia essay film by Sofia Dona reconstructing women's role in the 1916 miners' strike on Serifos, commissioned for Extraction in the Cyclades: Digital Traces."],
-    credits: "A film by Sofia Dona · Commissioned by Archipelago Network",
+    text: [
+      "A multimedia essay film by Sofia Dona on the 1916 miners' strike at the iron mines of Mega Livadi on Serifos, and on the women at its centre, above all Aikaterini Valsamaki. The strike left nine dead and dozens injured or persecuted, and led to the first application of the eight-hour working day in Greece.",
+      "Built from image research, local photographs, recorded oral histories and visual reconstructions of key sites and people, the film opens onto wider questions of collective memory, labour and the gendered telling of history. Dona made it during a winter 2025 residency on Serifos with Kotoki Art Space, as one of two commissions for Extraction in the Cyclades: Digital Traces.",
+      "The Cycladic premiere took place at Mega Livadi on 21 August 2026, the 110th anniversary of the strike, with the Association of Mega Livadi and a Q&A with the artist."
+    ],
+    credits: "A film by Sofia Dona · 27 min, colour · Commissioned by Archipelago Network for Extraction in the Cyclades: Digital Traces · Residency with Kotoki Art Space, Serifos",
     venues: ["Cycladic premiere, Mega Livadi, Serifos — 21 Aug 2026"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/stonethrowers-by-sofia-dona-cycladic-premiere-in-serifos/" }],
     related: ["extraction-in-the-cyclades"],
@@ -589,8 +609,11 @@ window.WORKS = [
     formats: ["research"], role: "Director",
     places: ["Amorgos", "Milos", "Syros"], platform: "Archipelago Network",
     summary: "An open, bilingual database of Cycladic heritage built with island communities.",
-    text: ["An open-access, Greek–English database of Cycladic cultural heritage drawing on work across eleven islands and linked to Wikidata. Built through community workshops with WikiEllinisti on Amorgos (Dec 2025), Milos (Mar 2026) and Syros (Apr 2026)."],
-    credits: "Archipelago Network · Funded by the Ministry of Culture, Ministry of Digital Governance and the General Secretariat of the Aegean & Island Policy",
+    text: [
+      "An open-access, Greek–English database of Cycladic cultural heritage that gathers, for the first time, the audiovisual collections from all of Archipelago Network's projects across eleven islands, and opens them to local, vernacular and community knowledge. Records are linked to Wikidata and the wider Wikipedia ecosystem, connecting island heritage to the global digital commons.",
+      "The collection grows through free participatory workshops, each a day of hands-on training followed by online documentation sessions, run with WikiEllinisti: on Amorgos (Dec 2025), the photographic archive of the Chozoviotissa Professional Fishing Association, with the Ioannideos Municipal Library; on Milos (Mar 2026), photographs and films of the island's mining history, with the Milos Labour Centre and the Milos Mining Museum; and on Syros (Apr 2026), boatbuilding archives with the University of the Aegean's Department of Product and Systems Design Engineering."
+    ],
+    credits: "Archipelago Network · With WikiEllinisti, the Ioannideos Municipal Library of Amorgos, the Milos Labour Centre, the Milos Mining Museum and the University of the Aegean · Under the auspices of the Ministry of Culture, with support from the Ministry of Digital Governance and the General Secretariat of the Aegean & Island Policy",
     venues: ["Talk: “Digital Cyclades: Building a Community Generated Cultural Commons”, Digital Commons Conference, Athens — 9 Oct 2026"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/introducing-digital-cyclades/" }],
   },
@@ -601,8 +624,11 @@ window.WORKS = [
     formats: ["research"], role: "Co-lead researcher",
     places: ["Antiparos", "Milos", "Naxos", "Serifos", "Tinos"], platform: "Archipelago Network", image: "img/extraction-in-the-cyclades.jpg",
     summary: "Mining heritage on five islands: archives, commissions and a public programme.",
-    text: ["Research on mineral extraction on Antiparos, Milos, Naxos, Serifos and Tinos from the late nineteenth century to today. The project digitises endangered photographic and audiovisual collections and commissions new work: an essay film by Sofia Dona and a photographic investigation by Ignacio Acosta."],
-    credits: "Research co-led by Jacob Moe and Eleni Zaras · Archipelago Network · Supported by the Ministry of Culture",
+    text: [
+      "Research on the history and present of mineral extraction on five islands, from the late nineteenth century to today: emery mining in the villages of Naxos, sulphur mining and labour organising on Milos, iron mining on Antiparos and Serifos, and the marble quarries of northern Tinos. With Eleni Zaras I lead the field research and the digitisation of endangered photographic, audiovisual and oral-history collections held by local museums, associations and companies.",
+      "The project also commissions new work: an essay film by Sofia Dona on women in the 1916 Serifos miners' strike (Stonethrowers, 2026) and a photographic investigation by Ignacio Acosta of mining infrastructure and memorial sites on all five islands. Selected archival material and the artists' works are being made available open-access, and presented on the islands through a public programme."
+    ],
+    credits: "Research co-led by Jacob Moe and Eleni Zaras · Archipelago Network · Commissions Sofia Dona, Ignacio Acosta · Local partners: Manolis D. Manolas Ecomuseum of Koronos-Naxos, Megalo Livadi Association of Serifos, Kotoki Art Space, Theotikos Sotiros Greek Marble, Dionyssomarble, Imerys Industrial Minerals Greece, Milos Mining Museum · Under the auspices of and supported by the Ministry of Culture",
     venues: [
       "5th International Cycladological Conference, Milos — 17 Sep 2025",
       "Archaeological Dialogues, Rethymno — 30 May 2025",
@@ -618,10 +644,14 @@ window.WORKS = [
     formats: ["research"], role: "Researcher",
     places: ["Syros", "Beirut", "Cairo"], platform: "Archipelago Network, UMAM D&R, Cimatheque", image: "img/mirrors.jpg",
     summary: "An exchange on archival practice between Syros, Beirut and Cairo.",
-    text: ["A year-long exchange of archival expertise and content between Archipelago Network, UMAM Documentation and Research (Beirut) and Cimatheque – Alternative Film Centre (Cairo), co-funded by the European Union through the Thoulathy programme and implemented by Culture Resource and MitOst."],
+    text: [
+      "A year-long exchange of archival expertise and content between three organisations on the Mediterranean coast: Archipelago Network (Syros), UMAM Documentation and Research (Beirut) and Cimatheque – Alternative Film Centre (Cairo). Beginning in November 2022, the partners exchanged expertise on archival practice and shared content between their collections.",
+      "Co-funded by the European Union through Thoulathy, a programme for collaboration between cultural organisations in the global North and South, implemented by Culture Resource and MitOst. The exchange led to the case study Islands of Memory, written with Marina Markellou for the project's publication, and was presented at the 18th EUTIC International Conference in Bordeaux in October 2023."
+    ],
     credits: "With Marina Markellou",
     venues: ["18th EUTIC International Conference, Bordeaux — Oct 2023"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/mirrors-project/" }],
+    related: ["islands-of-memory"],
   },
   {
     id: "apex-2024",
@@ -737,11 +767,38 @@ window.WORKS = [
   },
 
   /* ---------------- TEXTS ---------------- */
-  { id: "islands-of-memory", title: "Islands of Memory: Case Studies in Archival Management", year: "In press", sort: 2026.95, formats: ["text"], role: "Co-author", places: ["Cyclades"], platform: "Cimatheque", image: "img/islands-of-memory.jpg", summary: "With Marina Markellou. In Mirrors: Trans Mediterranean Archive Dialogue." },
-  { id: "crafts-of-the-sea-chapter", title: "Crafts of the Sea: Documentation of Maritime Knowledge", year: "2026", sort: 2026.1, formats: ["text"], role: "Author", places: ["Cyclades"], platform: "Archaeopress", summary: "In The Future by the Sea." },
-  { id: "seeds-soil-pots", title: "Seeds, Soil and Pots", year: "2024", sort: 2024.5, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Future Farmers / KIRKI", image: "img/seeds-soil-pots.jpg", summary: "In Seed Journey Pamphlet Series No. 9, Soil Horizon." },
-  { id: "pottery-europeana", title: "Pottery of Sifnos: Ceramic Craft in the Greek Cyclades", year: "2023", sort: 2023.4, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Europeana", summary: "Online story.", links: [{ label: "Europeana", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" }] },
-  { id: "digital-community-heritage", title: "Digital Community Heritage and Open Access", year: "2023", sort: 2023.3, formats: ["text"], role: "Co-author", places: [], platform: "Creative Commons", summary: "With the Creative Commons Open Culture working group.", links: [{ label: "Report", url: "https://cc-digital-community-heritage.pubpub.org/pub/report" }] },
+  { id: "islands-of-memory", title: "Islands of Memory: Case Studies in Archival Management", year: "In press", sort: 2026.95, formats: ["text"], role: "Co-author", places: ["Cyclades"], platform: "Cimatheque", image: "img/islands-of-memory.jpg", summary: "With Marina Markellou. In Mirrors: Trans Mediterranean Archive Dialogue.",
+    text: [
+      "A case study written with Marina Markellou for the publication of Mirrors: Trans-Mediterranean Archive Dialogue, on archival management at Archipelago Network and its work with community collections in the Cyclades."
+    ],
+    related: ["mirrors"],
+  },
+  { id: "crafts-of-the-sea-chapter", title: "Crafts of the Sea: Documentation of Maritime Knowledge", year: "2026", sort: 2026.1, formats: ["text"], role: "Author", places: ["Cyclades"], platform: "Archaeopress", summary: "In The Future by the Sea.",
+    text: [
+      "A chapter on the documentation of maritime knowledge in the Cyclades, drawing on the Maritime Trades of the Cyclades research and the Crafts of the Sea exhibitions, in The Future by the Sea: Engaging with Maritime Archaeological Research during the Climate Emergency, edited by Katerina Velentza and Brandon Braun (Archaeopress Access Archaeology, 2026). The volume gathers projects worldwide that record, monitor and protect maritime heritage threatened by climate change; it is free to download."
+    ],
+    links: [{ label: "Archaeopress", url: "https://www.archaeopress.com/Archaeopress/Products/9781805832942" }],
+    related: ["crafts-of-the-sea","maritime-trades"],
+    image: "img/crafts-of-the-sea-chapter.jpg",
+  },
+  { id: "seeds-soil-pots", title: "Seeds, Soil and Pots", year: "2024", sort: 2024.5, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Future Farmers / KIRKI", image: "img/seeds-soil-pots.jpg", summary: "In Seed Journey Pamphlet Series No. 9, Soil Horizon.",
+    text: [
+      "A text for Seed Journey Pamphlet Series No. 9, published by Future Farmers and KIRKI for Soil Horizon on Sifnos in 2024, where the Potters of Sifnos films were also shown."
+    ],
+    related: ["potters-of-sifnos"],
+  },
+  { id: "pottery-europeana", title: "Pottery of Sifnos: Ceramic Craft in the Greek Cyclades", year: "2023", sort: 2023.4, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Europeana", summary: "Online story.", links: [{ label: "Europeana", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" }],
+    text: [
+      "An online story for Europeana on the pottery workshops of Sifnos and their multigenerational histories, drawing on the photographs, documents and films digitised in the Pottery of Sifnos project and the thirteen video portraits of the island's workshops."
+    ],
+    related: ["potters-of-sifnos"],
+    image: "img/pottery-europeana.jpg",
+  },
+  { id: "digital-community-heritage", title: "Digital Community Heritage and Open Access", year: "2023", sort: 2023.3, formats: ["text"], role: "Co-author", places: [], platform: "Creative Commons", summary: "With the Creative Commons Open Culture working group.", links: [{ label: "Report", url: "https://cc-digital-community-heritage.pubpub.org/pub/report" }],
+    text: [
+      "A report by the Creative Commons Open Culture working group on digital community heritage and open access, co-authored with other members of the group."
+    ],
+  },
   {
     id: "4924800-seconds",
     title: "4.924.800 Seconds",
@@ -836,12 +893,36 @@ window.WORKS = [
   },
 
   /* ---------------- TRANSLATIONS ---------------- */
-  { id: "tr-dertilis", title: "George B. Dertilis, At the Crossroads of Six Empires", year: "2027", sort: 2027, formats: ["translation"], role: "Translator", places: [], platform: "Hurst", summary: "A history of modern and contemporary Greece, 1750–2020. Forthcoming." },
-  { id: "tr-mitsora", title: "Maria Mitsora, On My Aunt's Shallow Grave White Roses Have Already Bloomed", year: "2018", sort: 2018.6, formats: ["translation"], role: "Translator", places: [], platform: "Yale University Press", summary: "Selected stories. PEN/Heim Translation Fund grant, 2015." },
-  { id: "tr-kostis", title: "Kostas Kostis, History's Spoiled Children", year: "2018", sort: 2018.5, formats: ["translation"], role: "Translator", places: [], platform: "Hurst / Oxford University Press", summary: "A history of the modern Greek state." },
-  { id: "tr-penga", title: "Elena Penga, Pornstar", year: "2018", sort: 2018.4, formats: ["translation"], role: "Translator", places: ["Athens"], platform: "Athens Festival", summary: "Play. Premiered at the Athens Festival, June 2018." },
-  { id: "tr-varoufakis", title: "Yanis Varoufakis, Talking to My Daughter About the Economy", year: "2017", sort: 2017.5, formats: ["translation"], role: "Translator", places: [], platform: "Bodley Head / Farrar, Straus and Giroux", summary: "" },
-  { id: "tr-austerity", title: "Austerity Measures: The New Greek Poetry", year: "2016", sort: 2016.5, formats: ["translation"], role: "Translator (selected poems)", places: [], platform: "Penguin; NYRB 2017", summary: "Edited by Karen Van Dyck." },
+  { id: "tr-dertilis", title: "George B. Dertilis, At the Crossroads of Six Empires", year: "2027", sort: 2027, formats: ["translation"], role: "Translator", places: [], platform: "Hurst", summary: "A history of modern and contemporary Greece, 1750–2020. Forthcoming.",
+    text: [
+      "George B. Dertilis's history of modern and contemporary Greece from 1750 to 2020, translated from the Greek. Forthcoming from Hurst."
+    ],
+  },
+  { id: "tr-mitsora", title: "Maria Mitsora, On My Aunt's Shallow Grave White Roses Have Already Bloomed", year: "2018", sort: 2018.6, formats: ["translation"], role: "Translator", places: [], platform: "Yale University Press", summary: "Selected stories. PEN/Heim Translation Fund grant, 2015.",
+    text: [
+      "Stories by Maria Mitsora, who since the 1970s has refracted modern Greek life through the lens of its mythological past. The translation received a 2015 PEN/Heim Translation Fund grant."
+    ],
+  },
+  { id: "tr-kostis", title: "Kostas Kostis, History's Spoiled Children", year: "2018", sort: 2018.5, formats: ["translation"], role: "Translator", places: [], platform: "Hurst / Oxford University Press", summary: "A history of the modern Greek state.",
+    text: [
+      "Kostas Kostis's history of how a small Ottoman province became a modern European state, from the eighteenth century to the debt crisis. The title echoes Spyridon Zambelios's nineteenth-century remark that the Greeks were history's spoiled children. A bestseller in Greece on its publication in 2013, it appeared in my English translation from Hurst in 2018, and in North America from Oxford University Press."
+    ],
+  },
+  { id: "tr-penga", title: "Elena Penga, Pornstar", year: "2018", sort: 2018.4, formats: ["translation"], role: "Translator", places: ["Athens"], platform: "Athens Festival", summary: "Play. Premiered at the Athens Festival, June 2018.",
+    text: [
+      "Elena Penga's play, inspired by two short stories by Roberto Bolaño, looks behind the façade of the sex industry in contemporary Athens without stereotype or judgement. It was staged by Konstantinos Rigos at the Athens & Epidaurus Festival in 2018; I translated it into English."
+    ],
+  },
+  { id: "tr-varoufakis", title: "Yanis Varoufakis, Talking to My Daughter About the Economy", year: "2017", sort: 2017.5, formats: ["translation"], role: "Translator", places: [], platform: "Bodley Head / Farrar, Straus and Giroux", summary: "Letters from Greece's former finance minister to his daughter on how capitalism works, and how it fails.",
+    text: [
+      "Yanis Varoufakis's short book, first published in Greek in 2013, explains the economy to his young daughter through memories of her childhood and familiar stories, from Oedipus and Faust to Frankenstein and The Matrix. Translated from the Greek by Jacob Moe with the author, it was published by The Bodley Head in 2017 and by Farrar, Straus and Giroux in 2018, later in paperback as Talking to My Daughter: A Brief History of Capitalism."
+    ],
+  },
+  { id: "tr-austerity", title: "Austerity Measures: The New Greek Poetry", year: "2016", sort: 2016.5, formats: ["translation"], role: "Translator (selected poems)", places: [], platform: "Penguin; NYRB 2017", summary: "Edited by Karen Van Dyck.",
+    text: [
+      "Karen Van Dyck's bilingual anthology of the Greek poetry that came out of the crisis years, from literary poets to spoken-word and online poets, published by Penguin in 2016 and in the NYRB Poets series in 2017. I translated a selection of the poems."
+    ],
+  },
 ];
 
 window.EVENTS = [
