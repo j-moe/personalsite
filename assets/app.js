@@ -139,11 +139,35 @@
     bar.querySelector(".px").onclick = () => { audio.pause(); audio.removeAttribute("src"); cur = null; bar.hidden = true; sync(); };
   }
 
+
+  /* ---------- photo lightbox ---------- */
+  const grid = document.querySelector(".photos");
+  if (grid) {
+    const items = [...grid.querySelectorAll("figure")].map(f => ({ href: f.querySelector("a").href, cap: (f.querySelector("figcaption") || {}).textContent || "", alt: f.querySelector("img").alt }));
+    let box = null, i = 0, back = null;
+    const show = () => { box.querySelector("img").src = items[i].href; box.querySelector("img").alt = items[i].alt; box.querySelector("figcaption").textContent = items[i].cap; box.querySelector(".lc").textContent = `${i + 1} / ${items.length}`; };
+    const go = d => { i = (i + d + items.length) % items.length; show(); };
+    const close = () => { box.remove(); box = null; document.removeEventListener("keydown", key); document.body.style.overflow = ""; back && back.focus(); };
+    const key = e => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
+    grid.addEventListener("click", e => {
+      const a = e.target.closest("a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); back = a; i = [...grid.querySelectorAll("figure a")].indexOf(a);
+      box = document.createElement("div"); box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Photo viewer");
+      box.innerHTML = `<span class="lc"></span><img alt=""><figcaption></figcaption><button type="button" class="lp" aria-label="Previous photo">←</button><button type="button" class="ln" aria-label="Next photo">→</button><button type="button" class="lx" aria-label="Close">×</button>`;
+      box.querySelector(".lx").onclick = close; box.querySelector(".lp").onclick = () => go(-1); box.querySelector(".ln").onclick = () => go(1);
+      box.addEventListener("click", ev => { if (ev.target === box) close(); });
+      let x0 = null;
+      box.addEventListener("touchstart", ev => { x0 = ev.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+      document.body.appendChild(box); document.body.style.overflow = "hidden"; document.addEventListener("keydown", key); show(); box.querySelector(".lx").focus();
+    });
+  }
+
   /* ---------- previous / next with the arrow keys ---------- */
   const prevA = document.querySelector('.pn-nav a[rel="prev"]'), nextA = document.querySelector('.pn-nav a[rel="next"]');
   if (prevA && nextA) document.addEventListener("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.target.closest("input, textarea, select, .reader, [contenteditable]")) return;
+    if (e.target.closest("input, textarea, select, .reader, .lb, [contenteditable]") || document.querySelector(".lb")) return;
     if (e.key === "ArrowLeft") location.href = prevA.href;
     if (e.key === "ArrowRight") location.href = nextA.href;
   });

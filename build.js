@@ -27,6 +27,31 @@ const firstYear = w => (String(w.year).match(/\d{4}/) || [])[0];
 const clip = (s, n = 158) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…"; };
 const sorted = [...WORKS].sort((a, b) => b.sort - a.sort);
 
+/* image size from the file header (JPEG / PNG), so <img> tags carry width and height and the page doesn't jump while loading */
+const dimCache = {};
+function dims(rel) {
+  if (rel in dimCache) return dimCache[rel];
+  let r = null;
+  try {
+    const b = fs.readFileSync(path.join(ROOT, rel));
+    if (b[0] === 0x89 && b[1] === 0x50) r = [b.readUInt32BE(16), b.readUInt32BE(20)];
+    else if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1], len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { r = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+        i += 2 + len;
+      }
+    }
+  } catch (e) {}
+  return (dimCache[rel] = r);
+}
+const wh = rel => { const d = dims(rel); return d ? ` width="${d[0]}" height="${d[1]}"` : ""; };
+const small = src => { const v = src.replace(/\.(jpe?g|png)$/i, ".w800.jpg"); return v !== src && fs.existsSync(path.join(ROOT, v)) ? v : null; };
+const heroCls = w => { const d = w.image && dims(w.image); return d && d[1] > d[0] * 1.05 ? " portrait" : ""; };
+const heroAlt = w => w.imageAlt || (w.formats[0] === "film" || w.vimeo ? `Still from ${w.title}` : w.title);
+
 // URL helpers: `rel` is the path back to the site root from the current page
 const pageHref = (rel, p) => p === "" ? (PREVIEW ? `${rel}index.html` : (rel || "./")) : (PREVIEW ? `${rel}${p}/index.html` : `${rel}${p}/`);
 const workPath = id => `works/${id}`;
@@ -187,7 +212,7 @@ function homePage() {
   const body = `<h1 class="lede">${esc(SITE.tagline)}</h1>
 <div class="tools">
   <div class="filters" role="group" aria-label="Filter by format">${btn("selected", "Selected")}${btn("all", "All")}<span class="sep" aria-hidden="true"></span>${FORMATS.map(f => btn(f.key, f.label, true)).join("")}</div>
-  <label class="mono find"><span class="mute">Find</span><input id="q" class="search" type="search" placeholder="title, island, collaborator"></label>
+  <label class="mono find"><span class="mute">Find</span><input id="q" class="search" type="search" placeholder="title, island, person"></label>
 </div>
 <div class="ledger">
   <div class="head"><span><button type="button" data-sort-key="year" data-active="true">Year ↓</button></span><span><button type="button" data-sort-key="title">Title</button></span><span class="f">Format</span><span>Role</span><span class="p">Place</span></div>
@@ -214,8 +239,8 @@ function workPage(w) {
   if (w.vimeo) {
     const m = w.vimeo.match(/vimeo\.com\/(\d+)(?:\/([a-z0-9]+))?/i);
     const src = m ? `https://player.vimeo.com/video/${m[1]}${m[2] ? "?h=" + m[2] : ""}` : "";
-    hero = `<figure class="hero" data-embed="${esc(src)}" data-title="${esc(w.title)}">${w.image ? `<img src="${rel}${esc(w.image)}" alt="Still from ${esc(w.title)}">` : `<div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(w.year)}</span><b>${esc(w.title)}</b></div>`}<figcaption class="mono"><a href="${esc(w.vimeo)}" rel="noopener">Watch on Vimeo ↗</a></figcaption></figure>`;
-  } else if (w.image) hero = `<figure class="hero"><img src="${rel}${esc(w.image)}" alt="Still from ${esc(w.title)}"></figure>`;
+    hero = `<figure class="hero${heroCls(w)}" data-embed="${esc(src)}" data-title="${esc(w.title)}">${w.image ? `<img src="${rel}${esc(w.image)}" alt="${esc(heroAlt(w))}"${wh(w.image)} fetchpriority="high">` : `<div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(w.year)}</span><b>${esc(w.title)}</b></div>`}<figcaption class="mono"><a href="${esc(w.vimeo)}" rel="noopener">Watch on Vimeo ↗</a></figcaption></figure>`;
+  } else if (w.image) hero = `<figure class="hero${heroCls(w)}"><img src="${rel}${esc(w.image)}" alt="${esc(heroAlt(w))}"${wh(w.image)} fetchpriority="high"></figure>`;
   else if (!isReading(w) && !w.audio) hero = `<figure class="hero"><div class="plate"><span>${mark(w.formats[0])} ${esc(formats(w))} · ${esc(places(w) || w.year)}</span><b>${esc(w.title)}</b></div></figure>`;
 
   const listen = w.audio || w.embeds ? `<section class="sect"><h2>Listen</h2><ul class="list tracks">${(w.audio || []).map((t, i) =>
@@ -231,7 +256,7 @@ function workPage(w) {
       <div class="rbar mono"><button type="button" class="rprev" aria-label="Previous pages">←</button><span class="rpos"></span><button type="button" class="rnext" aria-label="Next pages">→</button><button type="button" class="rfull">Enlarge</button></div>
     </div>${w.pdf ? `<p class="mono mute"><a href="${rel}${esc(w.pdf)}">Download PDF</a></p>` : ""}</section>` : "";
   const photos = w.photos && w.photos.length ? `<section class="sect"><h2>${esc(w.photosLabel || "Photos")}</h2><div class="photos">${w.photos.map(p =>
-    `<figure><a href="${rel}${esc(p.src)}" target="_blank" rel="noopener"><img src="${rel}${esc(p.src)}" alt="${esc(p.caption || w.title)}" loading="lazy"></a>${p.caption ? `<figcaption class="mono mute">${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
+    { const sm = small(p.src); return `<figure><a href="${rel}${esc(p.src)}" target="_blank" rel="noopener"><img src="${rel}${esc(sm || p.src)}"${sm ? ` srcset="${rel}${esc(sm)} 800w, ${rel}${esc(p.src)} ${dims(p.src) ? dims(p.src)[0] : 1600}w" sizes="(max-width: 720px) 100vw, 50vw"` : ""} alt="${esc(p.caption || w.title)}"${wh(p.src)} loading="lazy" decoding="async"></a>${p.caption ? `<figcaption class="mono mute">${esc(p.caption)}</figcaption>` : ""}</figure>`; }).join("")}</div></section>` : "";
   const venues = w.venues ? `<section class="sect"><h2>${esc(w.venuesLabel || "Presented")}</h2><ul class="list">${w.venues.map(v => `<li>${esc(v)}</li>`).join("")}</ul></section>` : "";
   const links = w.links ? `<section class="sect"><h2>Links</h2><ul class="list">${w.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a></li>`).join("")}</ul></section>` : "";
   const rel2 = w.related ? `<section class="sect"><h2>${w.id === "archipelago-network" ? "Works and projects" : "Related"}</h2><ul class="list">${w.related.filter(r => byId[r]).map(r => { const x = byId[r]; return `<li class="rl"${x.image ? ` data-img="${rel}${esc(x.image)}"` : ""} data-kicker="${esc(formats(x) + " · " + x.year)}" data-title="${esc(x.title)}" data-k="${x.formats[0]}"><span class="mks">${marks(x)}</span><a href="${pageHref(rel, workPath(r))}">${esc(x.title)}</a> <span class="mono mute">${esc(x.year)} · ${esc(x.role)}</span></li>`; }).join("")}</ul></section>` : "";

@@ -357,9 +357,9 @@ window.WORKS = [
     formats: ["sound"], role: "Host; Director of World Music",
     places: ["Los Angeles"], platform: "KSPC 88.7 FM, Pomona College",
     image: "img/touching-bass.jpg",
-    summary: "A weekly show on KSPC 88.7 FM, the Pomona College station, where I was also Director of World Music.",
+    summary: "A weekly show on KSPC 88.7 FM, the Pomona College station, where he was also Director of World Music.",
     text: [
-      "A weekly radio show on KSPC 88.7 FM, the Pomona College station in Claremont, California, broadcasting to the eastern Los Angeles basin. In 2012–13 I was also the station's Director of World Music.",
+      "A weekly radio show on KSPC 88.7 FM, the Pomona College station in Claremont, California, broadcasting to the eastern Los Angeles basin. In 2012–13 Jacob Moe was also the station's Director of World Music.",
       "KSPC first signed on in February 1956 as a 10-watt student station. It grew out of an AM carrier-current station that the FCC had shut down because its unlicensed signal was too strong. It moved to 88.7 in 1963, adopted an alternative format in 1981, and has broadcast around the clock ever since. It is non-commercial, student-run, and committed to music and talk that are hard to find elsewhere on Los Angeles radio. In 2012 the station moved its antenna and transmitter off campus, gaining about a thousand feet of height."
     ],
     credits: "Hosted by Jacob Moe · KSPC 88.7 FM, Claremont · Director of World Music, 2012–13",
@@ -377,7 +377,7 @@ window.WORKS = [
     summary: "A touring exhibition of film, photography and archives on maritime trades.",
     text: [
       "A touring multimedia exhibition built from the Maritime Trades of the Cyclades research: video portraits, photographs, sound and archival material on present-day boatbuilding, fishing and seafaring communities on five islands, and on what links them in trade, craft and culture. It favours the knowledge of working people over monuments, gathered and kept by the communities themselves.",
-      "On Amorgos, at the Katapola Nautical and Cultural Center, it opened with the island's annual Fishers' Feast and looked at its four fishing harbours, Aegiali, Katapola, Agia Anna and Kalotaritissa, through my photographic archival installations and documentary photographs by Maurizio Borriello, with a screening of fishing and boatbuilding films with the Amorgos Cinema Club in Vroutsi.",
+      "On Amorgos, at the Katapola Nautical and Cultural Center, it opened with the island's annual Fishers' Feast and looked at its four fishing harbours, Aegiali, Katapola, Agia Anna and Kalotaritissa, through photographic archival installations by Jacob Moe and documentary photographs by Maurizio Borriello, with a screening of fishing and boatbuilding films with the Amorgos Cinema Club in Vroutsi.",
       "At the Goethe-Institut Athen, its first Athens presentation, the show brought together objects, landscapes, boats and portraits from the Tarsanas boatyard on Syros, Ai Giannis bay on Paros, the Armeni boatyard on Santorini and the fishing ports of Amorgos and Koufonisia, with material from the Othon Kaparis Collection of the Historical Folklore Museum of Naoussa and private collections, and two evenings of archival, ethnographic and narrative short films. It closed at the Naoussa Cultural Center on Paros."
     ],
     credits: "Co-curated by Jacob Moe and Maurizio Borriello · Archipelago Network · With the Professional Fishing Association of Amorgos, Goethe-Institut Athen and the Municipality of Paros · Supported by the Costas M. Lemos Foundation and Archipelago Network's benefactors' circle",
@@ -414,7 +414,7 @@ window.WORKS = [
     text: [
       "A Creative Europe project by three island organisations: Archipelago Network (Syros), Providenza (Corsica) and Cherimus (Sardinia). Between September 2023 and the end of 2024, nine artists spent five weeks in residence across the three islands in three chapters, each with a visit to Syros and public workshops there.",
       "Chapter one, Untraced Passages (Sep 2023, curated on Syros by Eva Vaslamatzi), took on the environmental crisis through time-based media: Marianne Fahmy on water structures past and present, Latent Community on repurposing military sonic and imaging technologies for ecological care, and Elke Marhofer on traditional ecological knowledge, from Corsican chestnuts to Syros's dry-stone terraces. Chapter two, Woven by the Currents (May 2024), linked landscapes, stories and traditions: Dania Shihab's field-recording composition on displacement and island music, Amalia Vargas's sculptures from objects found on the shore, and Sarah-Anaïs Desbenoit's video on local myths about women. Chapter three, …and so we'll end up singing (Sep 2024), turned to Mediterranean music and time, with Maya Aghniadis (Flugen), Lukas De Clerck's reconstructed aulos reeds and Roberto Casti's song to be completed later by island participants.",
-      "The project closed with an exhibition at the Goethe-Institut Athen, which Eva Vaslamatzi and I directed, of documentary and fictional work in analogue and digital media by six of the artists, and with a publication."
+      "The project closed with an exhibition at the Goethe-Institut Athen, with artistic direction by Jacob Moe and Eva Vaslamatzi, of documentary and fictional work in analogue and digital media by six of the artists, and with a publication."
     ],
     credits: "Exhibition artistic direction Jacob Moe and Eva Vaslamatzi · Artists: Marianne Fahmy, Latent Community (Sotiris Tsiganos, Ionian Bisai), Elke Marhofer, Dania Shihab, Amalia Vargas, Sarah-Anaïs Desbenoit, Maya Aghniadis, Lukas De Clerck, Roberto Casti · Exhibition photos: Vangelis Patsialos · With FRAC Corse, Museo Nivola, SIFF and the municipalities of Bastia, Perdaxius and Syros-Ermoupoli · Co-funded by the European Union (Creative Europe), with the Goethe-Institut Athen and the J.F. Costopoulos Foundation",
     venues: [
@@ -616,6 +616,9 @@ window.WORKS = [
     credits: "Archipelago Network · With WikiEllinisti, the Ioannideos Municipal Library of Amorgos, the Milos Labour Centre, the Milos Mining Museum and the University of the Aegean · Under the auspices of the Ministry of Culture, with support from the Ministry of Digital Governance and the General Secretariat of the Aegean & Island Policy",
     venues: ["Talk: “Digital Cyclades: Building a Community Generated Cultural Commons”, Digital Commons Conference, Athens — 9 Oct 2026"],
     links: [{ label: "Archipelago Network", url: "https://archipelagonetwork.org/introducing-digital-cyclades/" }],
+    image: "img/digital-cyclades.jpg",
+    photosLabel: "From the collections",
+    photos: [{"src":"img/digital-cyclades/05-vekris.jpg","caption":"Ioannis Vekris showing a picture of his father's caique. Courtesy Maurizio Borriello"},{"src":"img/digital-cyclades/02-aegiali-caique.jpg","caption":"Fishing caique in Aegiali bay, Amorgos. Michalis Vekris collection"},{"src":"img/digital-cyclades/03-tarsanas.jpg","caption":"Wooden boatbuilding at the Tarsanas shipyard, Syros. Photo: Kostas Damianidis"},{"src":"img/digital-cyclades/04-atsonios.jpg","caption":"Giannis Atsonios drying cookware, c. 1965. Atsonios Pottery, Sifnos"},{"src":"img/digital-cyclades/06-naoussa-slides.jpg","caption":"Photographs of Paros's maritime heritage at the Naoussa Folklore Museum. Photo: Maurizio Borriello"},{"src":"img/digital-cyclades/07-milos-mining.jpg","caption":"Photographs of Milos's mining heritage, digitised by Archipelago Network"},{"src":"img/digital-cyclades/01-santorini.jpg","caption":"Northern coast of Santorini. Photo: Maurizio Borriello"}],
   },
   {
     id: "extraction-in-the-cyclades",
@@ -625,7 +628,7 @@ window.WORKS = [
     places: ["Antiparos", "Milos", "Naxos", "Serifos", "Tinos"], platform: "Archipelago Network", image: "img/extraction-in-the-cyclades.jpg",
     summary: "Mining heritage on five islands: archives, commissions and a public programme.",
     text: [
-      "Research on the history and present of mineral extraction on five islands, from the late nineteenth century to today: emery mining in the villages of Naxos, sulphur mining and labour organising on Milos, iron mining on Antiparos and Serifos, and the marble quarries of northern Tinos. With Eleni Zaras I lead the field research and the digitisation of endangered photographic, audiovisual and oral-history collections held by local museums, associations and companies.",
+      "Research on the history and present of mineral extraction on five islands, from the late nineteenth century to today: emery mining in the villages of Naxos, sulphur mining and labour organising on Milos, iron mining on Antiparos and Serifos, and the marble quarries of northern Tinos. Jacob Moe and Eleni Zaras lead the field research and the digitisation of endangered photographic, audiovisual and oral-history collections held by local museums, associations and companies.",
       "The project also commissions new work: an essay film by Sofia Dona on women in the 1916 Serifos miners' strike (Stonethrowers, 2026) and a photographic investigation by Ignacio Acosta of mining infrastructure and memorial sites on all five islands. Selected archival material and the artists' works are being made available open-access, and presented on the islands through a public programme."
     ],
     credits: "Research co-led by Jacob Moe and Eleni Zaras · Archipelago Network · Commissions Sofia Dona, Ignacio Acosta · Local partners: Manolis D. Manolas Ecomuseum of Koronos-Naxos, Megalo Livadi Association of Serifos, Kotoki Art Space, Theotikos Sotiros Greek Marble, Dionyssomarble, Imerys Industrial Minerals Greece, Milos Mining Museum · Under the auspices of and supported by the Ministry of Culture",
@@ -787,17 +790,21 @@ window.WORKS = [
     ],
     related: ["potters-of-sifnos"],
   },
-  { id: "pottery-europeana", title: "Pottery of Sifnos: Ceramic Craft in the Greek Cyclades", year: "2023", sort: 2023.4, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Europeana", summary: "Online story.", links: [{ label: "Europeana", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" }],
+  { id: "pottery-europeana", title: "Pottery of Sifnos: Ceramic Craft in the Greek Cyclades", year: "2023", sort: 2023.4, formats: ["text"], role: "Author", places: ["Sifnos"], platform: "Europeana", summary: "A Europeana story on Sifnos's pottery workshops, told through the potters' own words and four of the thirteen films.", links: [{ label: "Europeana", url: "https://www.europeana.eu/en/stories/pottery-of-sifnos" }],
     text: [
-      "An online story for Europeana on the pottery workshops of Sifnos and their multigenerational histories, drawing on the photographs, documents and films digitised in the Pottery of Sifnos project and the thirteen video portraits of the island's workshops."
+      "Sifnos has been synonymous with pottery in the Cyclades for centuries. Clay good enough for heat-proof cookware, long sunny days to dry it and brush to fire the island's wood kilns sustained a production of everyday objects and techniques that has evolved since the early eighteenth century; more than fifteen workshops still work in the island's bays and inland villages.",
+      "Written for Europeana's CRAFTED project, which promoted traditional and contemporary crafts, the story traces how Archipelago Network's research began at the urging of islanders hoping to found a pottery museum, and was carried out with the Sifnos Potters' Union. It brings together digitised photographs and documents with four of the thirteen workshop films, and with the voices of potters Giannis Lembesis, Giorgos Exylzes, Antonis K. Kalogirou and Antonis Atsonios, on learning, on tradition, and on a craft facing a tourism economy. As Atsonios, a fourth-generation potter in Vathi, puts it: “Crafts don't fade away that easily.”"
     ],
     related: ["potters-of-sifnos"],
     image: "img/pottery-europeana.jpg",
+    credits: "Written by Jacob Moe (Archipelago Network) · Europeana, published 7 July 2023 · CRAFTED project",
   },
-  { id: "digital-community-heritage", title: "Digital Community Heritage and Open Access", year: "2023", sort: 2023.3, formats: ["text"], role: "Co-author", places: [], platform: "Creative Commons", summary: "With the Creative Commons Open Culture working group.", links: [{ label: "Report", url: "https://cc-digital-community-heritage.pubpub.org/pub/report" }],
+  { id: "digital-community-heritage", title: "Digital Community Heritage and Open Access", year: "2022", sort: 2022.9, formats: ["text"], role: "Contributor", places: [], platform: "Creative Commons", summary: "A report mapping how open digital community heritage projects are, for the Creative Commons Open Culture Platform.", links: [{ label: "Report", url: "https://cc-digital-community-heritage.pubpub.org/pub/report" }],
     text: [
-      "A report by the Creative Commons Open Culture working group on digital community heritage and open access, co-authored with other members of the group."
+      "Throughout 2022 the Creative Commons Open Culture Platform ran six working groups proposed and voted on by its members. This multilingual report sets out the research of the Digital Community Heritage group, which mapped the openness of initiatives where communities contribute to a shared heritage cause, collected international cases, and identified good practice and common challenges.",
+      "Through a public survey and desk research the group gathered 52 initiatives and selected 27, from Fortepan and Topotheque to Wikimedia Nigeria and SUCHO, among them Archipelago Network. Each was classed as community-driven, community-fuelled or community-oriented, placed in a ten-part typology from crowdsourcing and folksonomy to community archiving and participatory data governance, and graded on how far it allows public contribution, uses open licences that permit creative reuse, and builds on open-source tools. The data and visualisations are published openly with the report."
     ],
+    credits: "By Mariana Ziku and Bettina Fabos, with Alhassan Mohammed Awal, Marie-Claire Dangerfield, Maria Drabczyk, Revekka Kefalea, Jacob Moe, Ngozi Osuchukwu and María R. Osuna Alarcón · CC Open Culture Working Group · Published 30 Nov 2022 · DOI 10.21428/9eb74dbf.0c46e6be",
   },
   {
     id: "4924800-seconds",
@@ -905,12 +912,12 @@ window.WORKS = [
   },
   { id: "tr-kostis", title: "Kostas Kostis, History's Spoiled Children", year: "2018", sort: 2018.5, formats: ["translation"], role: "Translator", places: [], platform: "Hurst / Oxford University Press", summary: "A history of the modern Greek state.",
     text: [
-      "Kostas Kostis's history of how a small Ottoman province became a modern European state, from the eighteenth century to the debt crisis. The title echoes Spyridon Zambelios's nineteenth-century remark that the Greeks were history's spoiled children. A bestseller in Greece on its publication in 2013, it appeared in my English translation from Hurst in 2018, and in North America from Oxford University Press."
+      "Kostas Kostis's history of how a small Ottoman province became a modern European state, from the eighteenth century to the debt crisis. The title echoes Spyridon Zambelios's nineteenth-century remark that the Greeks were history's spoiled children. A bestseller in Greece on its publication in 2013, it appeared in Jacob Moe's English translation from Hurst in 2018, and in North America from Oxford University Press."
     ],
   },
   { id: "tr-penga", title: "Elena Penga, Pornstar", year: "2018", sort: 2018.4, formats: ["translation"], role: "Translator", places: ["Athens"], platform: "Athens Festival", summary: "Play. Premiered at the Athens Festival, June 2018.",
     text: [
-      "Elena Penga's play, inspired by two short stories by Roberto Bolaño, looks behind the façade of the sex industry in contemporary Athens without stereotype or judgement. It was staged by Konstantinos Rigos at the Athens & Epidaurus Festival in 2018; I translated it into English."
+      "Elena Penga's play, inspired by two short stories by Roberto Bolaño, looks behind the façade of the sex industry in contemporary Athens without stereotype or judgement. It was staged by Konstantinos Rigos at the Athens & Epidaurus Festival in 2018, and translated into English by Jacob Moe."
     ],
   },
   { id: "tr-varoufakis", title: "Yanis Varoufakis, Talking to My Daughter About the Economy", year: "2017", sort: 2017.5, formats: ["translation"], role: "Translator", places: [], platform: "Bodley Head / Farrar, Straus and Giroux", summary: "Letters from Greece's former finance minister to his daughter on how capitalism works, and how it fails.",
@@ -920,7 +927,7 @@ window.WORKS = [
   },
   { id: "tr-austerity", title: "Austerity Measures: The New Greek Poetry", year: "2016", sort: 2016.5, formats: ["translation"], role: "Translator (selected poems)", places: [], platform: "Penguin; NYRB 2017", summary: "Edited by Karen Van Dyck.",
     text: [
-      "Karen Van Dyck's bilingual anthology of the Greek poetry that came out of the crisis years, from literary poets to spoken-word and online poets, published by Penguin in 2016 and in the NYRB Poets series in 2017. I translated a selection of the poems."
+      "Karen Van Dyck's bilingual anthology of the Greek poetry that came out of the crisis years, from literary poets to spoken-word and online poets, published by Penguin in 2016 and in the NYRB Poets series in 2017. Jacob Moe translated a selection of the poems."
     ],
   },
 ];

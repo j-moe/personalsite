@@ -355,3 +355,18 @@ main { flex: 1; padding: 0 var(--gut) 64px; outline: none; }
 .photos img { width: 100%; height: auto; display: block; background: var(--wash); }
 .photos a:hover img { opacity: .88; }
 .photos figcaption { font-size: var(--s-1); margin-top: 6px; }
+
+/* portrait key images: show whole, not cropped */
+.hero.portrait img { width: auto; max-width: 100%; max-height: 72vh; object-fit: contain; }
+@media (max-width: 720px) { .hero.portrait img { width: 100%; max-height: none; } }
+
+/* photo lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgb(10 11 12 / .94); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 48px 56px 16px; color: #e7e8e4; }
+.lb img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; align-self: center; justify-self: center; }
+.lb figcaption { font: 400 var(--s-0)/1.5 var(--f-mono); text-align: center; padding-top: 10px; max-width: 80ch; margin: 0 auto; }
+.lb button { position: absolute; background: none; border: 0; color: inherit; font: 22px/1 var(--f-mono); cursor: pointer; padding: 12px; }
+.lb .lx { top: 6px; right: 10px; }
+.lb .lp { left: 6px; top: 50%; transform: translateY(-50%); }
+.lb .ln { right: 6px; top: 50%; transform: translateY(-50%); }
+.lb .lc { position: absolute; top: 16px; left: 18px; font: 400 var(--s-0) var(--f-mono); opacity: .7; }
+@media (max-width: 720px) { .lb { padding: 48px 8px 16px; } .lb .lp, .lb .ln { top: auto; bottom: 4px; transform: none; } .lb figcaption { padding: 10px 48px 0; } }
