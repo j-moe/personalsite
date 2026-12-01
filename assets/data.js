@@ -416,6 +416,16 @@ window.WORKS = [
       "Exhibition, Goethe-Institut Athen — 10 Oct – 23 Nov 2024",
       "Residency chapters and public workshops, Syros — Sep 2023, May 2024, Sep 2024",
     ],
+    photosLabel: "Residencies and exhibition",
+    photos: [
+      { src: "img/communities-between-islands/01-latent-community.jpg", caption: "Latent Community recording in the hills of Syros, Chapter I, 2023. Photo: Jacob Moe" },
+      { src: "img/communities-between-islands/02-dusk-gathering.jpg", caption: "Residents and guests gathering at dusk, Syros, Chapter I" },
+      { src: "img/communities-between-islands/03-ermoupoli-waterfront.jpg", caption: "Residents walking the Ermoupoli waterfront, Chapter I" },
+      { src: "img/communities-between-islands/04-reed-pipes.jpg", caption: "Cane pipes and reeds laid out for a music session, Chapter III, 2024" },
+      { src: "img/communities-between-islands/05-entrance.jpg", caption: "Opening night at the Goethe-Institut Athen, 10 Oct 2024. Photo: Vangelis Patsialos" },
+      { src: "img/communities-between-islands/06-textiles.jpg", caption: "Woven works in the exhibition. Photo: Vangelis Patsialos" },
+      { src: "img/communities-between-islands/07-video-installation.jpg", caption: "Video installation in the exhibition. Photo: Vangelis Patsialos" },
+    ],
     links: [{ label: "Project page", url: "https://archipelagonetwork.org/project/communities-between-islands/" }],
   },
 
