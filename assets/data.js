@@ -184,7 +184,7 @@ window.WORKS = [
       { title: "Soundscape excerpt [to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
     ],
     photos: [
-      { src: "img/echoes-of-the-aegean/01-kakavia.jpg", caption: "Kakavia on the stove, chefs from Syros" },
+      { src: "img/echoes-of-the-aegean/01-long-tables.jpg", caption: "Long tables on the quay at Gate E8" },
       { src: "img/echoes-of-the-aegean/02-fish.jpg", caption: "Fish prepared on the quay" },
       { src: "img/echoes-of-the-aegean/03-shared-table.jpg", caption: "At the shared table" },
       { src: "img/echoes-of-the-aegean/04-bowl.jpg", caption: "Kakavia" },
