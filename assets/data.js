@@ -296,7 +296,7 @@ window.WORKS = [
       { src: "img/radio-saracura/03-teatro-oficina.jpg", caption: "The radio cart at the Teatro Oficina" },
       { src: "img/radio-saracura/04-on-air.jpg", caption: "On air from the cart, Expedição Salve Saracura, 17 Aug 2019" },
       { src: "img/radio-saracura/05-capoeira.jpg", caption: "Roda de capoeira at the Casa Mestre Ananias" },
-      { src: "img/radio-saracura/06-herbs.jpg", caption: "A conversation on medicinal plants" },
+      { src: "img/radio-saracura/06-herbs.jpg", caption: "Talking medicinal plants with the healer Denúsia Pedreira Bastos, 2018" },
       { src: "img/radio-saracura/07-studio.jpg", caption: "The studio in Casa 8, Vila Itororó" },
     ],
     venuesLabel: "Cycles",
