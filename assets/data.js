@@ -200,6 +200,9 @@ window.WORKS = [
       { title: "Locations [episode to come]", src: "audio/demo-drone.mp3", note: "placeholder audio" },
       { title: "Songs [episode to come]", src: "audio/demo-sea.mp3", note: "placeholder audio" },
     ],
+    photos: [
+      { src: "img/radio-komi/01-sound-walk.jpg", caption: "Recording a sound walk above Komi, May 2022" },
+    ],
     venues: ["Komi, Tinos — 1–7 May 2022 (live and online); episodes archived as podcasts"],
     links: [{ label: "Kinono: Radio Komi", url: "https://en.kinono.gr/radiokomi.php" }],
   },
