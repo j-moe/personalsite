@@ -294,7 +294,8 @@ window.WORKS = [
     summary: "A weekly radio show on Brazilian cinema and its soundtracks.",
     text: [
       "“Brazilian Cinema, but with an Accent”: a weekly hour on Brazilian films and their music, built on long interviews and soundtrack listening. It aired on Thursday evenings for nine months.",
-      "The first episode featured actor Paulo Betti and music from Orfeu Negro (1959)."
+      "The first episode featured actor Paulo Betti and music from Orfeu Negro (1959).",
+      "Rádio USP has been on air since 1977 as the University of São Paulo's public, cultural and educational station, broadcasting on 93.7 FM across greater São Paulo, with a sister station in Ribeirão Preto on 107.9 since 2004. It carries no advertising, and its mix of university journalism, debate and music from jazz and samba to classical won the São Paulo Art Critics' Association (APCA) award for best music programming in 2000. Its audience is a city-wide public of students, academics and listeners looking for what the commercial dial doesn't play."
     ],
     credits: "Hosted and produced by Jacob Moe",
     audio: [
