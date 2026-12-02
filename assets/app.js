@@ -124,8 +124,6 @@
     }
     buttons.forEach(b => {
       b.onclick = () => play(b);
-      const a = new Audio(); a.preload = "metadata"; a.src = b.dataset.src;
-      a.onloadedmetadata = () => { const d = b.parentElement.querySelector(".dur"); if (d) d.textContent = t2(a.duration); };
     });
     audio.addEventListener("timeupdate", () => {
       bar.querySelector(".ptime").textContent = `${t2(audio.currentTime)} / ${t2(audio.duration)}`;

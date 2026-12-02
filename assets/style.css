@@ -185,7 +185,8 @@ main { flex: 1; padding: 0 var(--gut) 64px; outline: none; }
 .cvblock h2 { font: 500 var(--s-0) var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
 .cvrow { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: var(--s-1); }
 .cvrow span:first-child { font-family: var(--f-mono); font-size: var(--s-0); color: var(--mute); }
-.contact { margin-top: 24px; font-size: var(--s-1); }
+.contact, .rights { margin-top: 24px; font-size: var(--s-1); }
+.rights { color: var(--mute); max-width: 52ch; scroll-margin-top: 80px; }
 
 .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 14px var(--gut); border-top: 1px solid var(--rule); font-size: var(--s-1); color: var(--mute); }
 
